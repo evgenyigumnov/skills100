@@ -1,8 +1,8 @@
-# Freehand Skills 100
+# Local GPU Agent Skills 100
 
 Languages: [English](README.md) | **Русский** | [Español](README.es.md) | [中文](README.zh.md) | [हिन्दी](README.hi.md) | [Français](README.fr.md) | [العربية](README.ar.md)
 
-В `.agents/skills/` находятся тринадцать коротких навыков проекта. Каждый файл `SKILL.md` содержит не более 100 слов; для навыков подготовлены фиксированные тестовые случаи в каталоге `tests/`.
+Двенадцать компактных переносимых навыков для локальных LLM на GPU. Каждый `SKILL.md` содержит не более 100 слов, чтобы экономить место в контексте и оставлять его для задачи. Навыки подходят для минималистичных агентных оболочек, таких как [Pi](https://github.com/badlogic/pi-mono), [Oh My Pi (OMP)](https://github.com/can1357/oh-my-pi) и [Microsoft FreeHand](https://github.com/microsoft/FreeHand).
 
 ## Установка навыка
 
@@ -20,26 +20,17 @@ Languages: [English](README.md) | **Русский** | [Español](README.es.md) 
 | [`receiving-code-review`](.agents/skills/receiving-code-review/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill receiving-code-review` | Проверить замечания ревью по исходному коду, тестам и подтверждающим данным. |
 | [`research`](.agents/skills/research/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill research` | Проверять результаты исследования по первоисточникам и сохранять выводы со ссылками. |
 | [`tdd`](.agents/skills/tdd/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill tdd` | Внести изменение поведения, сначала создав падающий публичный тест. |
-| [`tmux-subagent`](.agents/skills/tmux-subagent/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill tmux-subagent` | Запустить интерактивного исполнителя и получить сообщение о завершении в основной сессии tmux. |
 | [`verification-before-completion`](.agents/skills/verification-before-completion/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill verification-before-completion` | Проверить завершённую работу и сообщить результаты на основании зафиксированных данных. |
 | [`writing-plans`](.agents/skills/writing-plans/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill writing-plans` | Составить план реализации, опираясь на факты из репозитория. |
 
 ## Требования
 
-- Python 3 со стандартной библиотекой; устанавливать пакеты Python для этого репозитория не нужно.
-- Freehand CLI с работающим провайдером для запусков исполнителя и LLM-судьи.
-- tmux для навыка `tmux-subagent` и его теста с изолированной сессией.
+- Python 3 со стандартной библиотекой; для проверок репозитория не нужны Python-пакеты.
+- CLI Microsoft FreeHand (`freehand`) с настроенным провайдером нужен только для сквозных проверок.
 
-В этой рабочей среде проверены Python 3.14.4, Freehand CLI 0.1.5 и tmux 3.6. Версии установленных инструментов можно проверить командами:
+Навыки переносимы и устанавливаются в совместимые harness’ы. Текущий сквозной тестер репозитория использует Microsoft FreeHand для проверки обнаружения навыков, выполнения задач и оценки критериев LLM.
 
-```bash
-python3 --version
-freehand --version
-tmux -V
-freehand status
-```
-
-Запускайте основной Freehand внутри tmux и из корневого каталога репозитория. При запросе доверьте ему эту папку, чтобы он загрузил навыки проекта. Проверьте обнаружение навыков командой `freehand skills`.
+Запускайте проверки из корня репозитория и при запросе доверьте эту папку FreeHand. Обнаружение навыков можно проверить командой `freehand skills`.
 
 ## Запуск проверок
 
@@ -49,9 +40,9 @@ python3 -m unittest discover -s tests -v
 python3 scripts/test_skills.py --all
 ```
 
-Чтобы запустить сквозные тестовые случаи одного навыка, выполните `python3 scripts/test_skills.py --skill bugfix`, заменив `bugfix` на имя каталога в `.agents/skills/`. Запускатель проверяет обнаружение навыка, запускает `freehand --json -p -`, применяет точные CPU-оракулы и запускает отдельного Freehand-судью для критериев с типом `llm`. Ошибка запуска Freehand или судьи приводит к провалу тестового случая.
+Сквозные тесты одного навыка запускаются командой `python3 scripts/test_skills.py --skill bugfix`; замените `bugfix` на имя каталога в `.agents/skills/`. Тестер запускает `freehand --json -p -`, применяет точные CPU-оракулы и запускает отдельного судью Microsoft FreeHand для критериев `llm`. Этот harness нужен для проверок репозитория, но не для использования самих навыков.
 
-Для тестов Python и проверки количества слов не нужны учётные данные провайдера. Сквозные запуски требуют аутентификации Freehand и доверия к папке репозитория. tmux нужен только для тестовых случаев `tmux-subagent`.
+Для Python-тестов и проверки количества слов не нужны учётные данные провайдера. Сквозные проверки требуют настроенного провайдера FreeHand и доверия к папке репозитория.
 
 ## Тестовые данные и отчёты
 

@@ -1,8 +1,8 @@
-# Freehand Skills 100
+# Local GPU Agent Skills 100
 
 Languages: [English](README.md) | [Русский](README.ru.md) | **Español** | [中文](README.zh.md) | [हिन्दी](README.hi.md) | [Français](README.fr.md) | [العربية](README.ar.md)
 
-En `.agents/skills/` hay trece skills breves del proyecto. Cada archivo `SKILL.md` tiene un máximo de 100 palabras y cuenta con casos de prueba fijos en `tests/`.
+Doce skills de agente compactas y portables para ejecutar LLM locales en tu GPU. Cada `SKILL.md` tiene menos de 100 palabras para reducir el contexto usado y reservarlo para la tarea. Están diseñadas para harnesses minimalistas como [Pi](https://github.com/badlogic/pi-mono), [Oh My Pi (OMP)](https://github.com/can1357/oh-my-pi) y [Microsoft FreeHand](https://github.com/microsoft/FreeHand).
 
 ## Instalar una skill
 
@@ -20,26 +20,17 @@ Instala una skill individual con la CLI [`skills`](https://github.com/vercel-lab
 | [`receiving-code-review`](.agents/skills/receiving-code-review/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill receiving-code-review` | Evalúa los comentarios de revisión a partir del código fuente, las pruebas y las pruebas disponibles. |
 | [`research`](.agents/skills/research/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill research` | Verifica la investigación con fuentes primarias y guarda conclusiones enlazadas. |
 | [`tdd`](.agents/skills/tdd/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill tdd` | Guía un cambio de comportamiento empezando por una prueba pública que falla. |
-| [`tmux-subagent`](.agents/skills/tmux-subagent/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill tmux-subagent` | Delega una tarea acotada a un trabajador aislado. Ejecuta esta skill dentro de una sesión de tmux. |
 | [`verification-before-completion`](.agents/skills/verification-before-completion/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill verification-before-completion` | Verifica el trabajo terminado e informa de los resultados a partir de pruebas registradas. |
 | [`writing-plans`](.agents/skills/writing-plans/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill writing-plans` | Redacta planes de implementación basados en la evidencia del repositorio. |
 
 ## Requisitos
 
-- Python 3 con su biblioteca estándar; este repositorio no requiere instalar paquetes de Python.
-- Freehand CLI con un proveedor operativo para ejecutar el agente y el evaluador LLM.
-- tmux para la skill `tmux-subagent` y su prueba con una sesión aislada.
+- Python 3 con su biblioteca estándar; las comprobaciones del repositorio no necesitan paquetes de Python.
+- La CLI de Microsoft FreeHand (`freehand`) con un proveedor configurado solo se necesita para las pruebas de extremo a extremo.
 
-En este entorno se verificaron Python 3.14.4, Freehand CLI 0.1.5 y tmux 3.6. Comprueba las herramientas instaladas con:
+Las skills son portables y se pueden instalar en harnesses compatibles. El ejecutor de pruebas actual usa Microsoft FreeHand para comprobar la detección de skills, ejecutar cada tarea y evaluar los criterios LLM.
 
-```bash
-python3 --version
-freehand --version
-tmux -V
-freehand status
-```
-
-Ejecuta Freehand desde la raíz del repositorio y, cuando te lo solicite, marca la carpeta como confiable para que cargue las skills del proyecto. Confirma que las detecta con `freehand skills`.
+Ejecuta las comprobaciones desde la raíz del repositorio y marca la carpeta como confiable en FreeHand cuando te lo solicite. Confirma la detección con `freehand skills`.
 
 ## Ejecutar las comprobaciones
 
@@ -49,9 +40,9 @@ python3 -m unittest discover -s tests -v
 python3 scripts/test_skills.py --all
 ```
 
-Para ejecutar los casos de extremo a extremo de una skill, usa `python3 scripts/test_skills.py --skill bugfix` y sustituye `bugfix` por un directorio de `.agents/skills/`. El ejecutor comprueba que la skill se detecte, inicia `freehand --json -p -`, aplica oráculos CPU exactos y lanza un evaluador Freehand independiente para los criterios `llm`. Si falla el inicio de Freehand o del evaluador, el caso se considera fallido.
+Ejecuta los casos de extremo a extremo de una skill con `python3 scripts/test_skills.py --skill bugfix`, sustituyendo `bugfix` por un directorio de `.agents/skills/`. El ejecutor inicia `freehand --json -p -`, aplica oráculos CPU exactos y lanza un evaluador independiente de Microsoft FreeHand para los criterios `llm`. Este harness se usa para comprobar el repositorio; no es necesario para utilizar las skills.
 
-Las pruebas de Python y el comprobador de palabras no necesitan credenciales del proveedor. Las ejecuciones de extremo a extremo requieren autenticación de Freehand y que la carpeta del repositorio sea de confianza. Solo los casos de `tmux-subagent` requieren tmux.
+Las pruebas de Python y el comprobador de palabras no necesitan credenciales. Las pruebas de extremo a extremo requieren un proveedor configurado en FreeHand y que la carpeta del repositorio sea de confianza.
 
 ## Datos de prueba e informes
 

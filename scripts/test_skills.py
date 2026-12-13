@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run fixed Freehand skill cases with independent CPU and LLM judges."""
+"""Run fixed agent-skill cases with CPU and LLM judges using Microsoft FreeHand."""
 
 from __future__ import annotations
 
@@ -284,8 +284,6 @@ def _criterion_evidence(
             raise ValueError("changed_files_outside directory must be a safe relative path")
         prefix = relative_directory.as_posix().rstrip("/") + "/"
         return [path for path in runtime["changed_files"] if not path.startswith(prefix)]
-    if kind == "tmux_sessions":
-        return runtime["tmux"].get("sessions", [])
     if kind == "check":
         check_id = descriptor.get("id")
         return runtime["checks"].get(check_id)
@@ -360,7 +358,6 @@ def collect_runtime_evidence(
     stdout: str,
     stderr: str,
     exit_code: int | None,
-    tmux_state: dict[str, Any] | None = None,
     checks: list[dict[str, Any]] | None = None,
     changed_files: list[str] | None = None,
 ) -> dict[str, Any]:
@@ -373,7 +370,6 @@ def collect_runtime_evidence(
         "events": _json_events(stdout),
         "files": _collect_files(workspace),
         "changed_files": changed_files or [],
-        "tmux": tmux_state or {"server_started": False, "sessions": []},
         "checks": {check["id"]: check for check in checks or []},
     }
 
@@ -456,109 +452,6 @@ def _skill_is_visible(root: Path, skill_name: str) -> tuple[bool, str]:
     if named and expected_path in output.replace("\\", "/"):
         return True, output.strip()
     return False, output.strip() or f"{skill_name} was not listed by `freehand skills`"
-
-
-def _prepare_tmux(temp_dir: Path, case_name: str) -> tuple[Path | None, dict[str, str], dict[str, Any]]:
-    # A short path matters: Unix-domain sockets used by tmux have a small
-    # platform limit, and the repository path may already be long.
-    socket_root = temp_dir / "t"
-    socket_dir = socket_root / f"tmux-{getattr(os, 'getuid', lambda: 0)()}"
-    socket_dir.mkdir(parents=True, exist_ok=True)
-    socket_root.chmod(0o700)
-    socket_dir.chmod(0o700)
-    # tmux places its default socket at TMUX_TMPDIR/tmux-UID/default. Start
-    # explicitly at that path so plain tmux commands in the child share it.
-    socket_path = socket_dir / "default"
-    env = os.environ.copy()
-    env.pop("TMUX", None)
-    env.pop("TMUX_PANE", None)
-    env["TMUX_TMPDIR"] = str(socket_root)
-    env["FREEHAND_TEST_TMUX_SOCKET"] = str(socket_path)
-    start_command = ["tmux", "-S", str(socket_path), "new-session", "-d", "-s", "skills100-harness"]
-    if case_name == "worker-handoff":
-        start_command.extend(["-c", str(temp_dir), "bash tools/receive_status.sh"])
-    start = _run_command(
-        start_command,
-        temp_dir,
-        env=env,
-        timeout=30,
-    )
-    state: dict[str, Any] = {
-        "server_started": start["returncode"] == 0,
-        "socket": str(socket_path),
-        "start_error": start["error"] or start["stderr"],
-        "sessions": [],
-    }
-    if state["server_started"]:
-        pane = _run_command(
-            [
-                "tmux", "-S", str(socket_path), "display-message", "-p",
-                "-t", "skills100-harness:0.0", "#{pane_id}",
-            ],
-            temp_dir,
-            env=env,
-            timeout=30,
-        )
-        if pane["returncode"] == 0 and pane["stdout"].strip():
-            env["TMUX_PANE"] = pane["stdout"].strip()
-            state["main_pane"] = env["TMUX_PANE"]
-        else:
-            state["pane_error"] = pane["error"] or pane["stderr"] or "main pane was not found"
-    return socket_path if state["server_started"] else None, env, state
-
-
-def _capture_tmux(socket_path: Path | None, state: dict[str, Any], cwd: Path, env: dict[str, str]) -> None:
-    if socket_path is None:
-        return
-    result = _run_command(
-        ["tmux", "-S", str(socket_path), "list-sessions", "-F", "#{session_name}"],
-        cwd,
-        env=env,
-        timeout=30,
-    )
-    state["sessions"] = result["stdout"].splitlines() if result["returncode"] == 0 else []
-    state["list_error"] = result["error"] or result["stderr"] or None
-    pane = _run_command(
-        [
-            "tmux", "-S", str(socket_path), "capture-pane", "-p",
-            "-t", "skills100-harness:0.0",
-        ],
-        cwd,
-        env=env,
-        timeout=30,
-    )
-    state["main_pane_output"] = pane["stdout"]
-    state["pane_capture_error"] = pane["error"] or pane["stderr"] or None
-
-
-def _stop_tmux(socket_path: Path | None, cwd: Path, env: dict[str, str]) -> dict[str, Any]:
-    if socket_path is None:
-        return {"stopped": True, "detail": "no isolated server was started"}
-    socket_dir = socket_path.parent
-    sockets = [socket_path]
-    try:
-        # A tested agent may choose another `-L` name. Every such socket stays
-        # inside this run's private TMUX_TMPDIR, so cleanup cannot hit user servers.
-        sockets.extend(path for path in socket_dir.iterdir() if path not in sockets and path.is_socket())
-    except OSError:
-        pass
-    cleanup_results = []
-    for socket in sockets:
-        if not socket.exists():
-            continue
-        cleanup_results.append(
-            _run_command(["tmux", "-S", str(socket), "kill-server"], cwd, env=env, timeout=30)
-        )
-    stopped = all(result["returncode"] == 0 for result in cleanup_results)
-    if not any(socket.exists() for socket in sockets):
-        stopped = True
-    return {
-        "stopped": stopped,
-        "returncode": [result["returncode"] for result in cleanup_results],
-        "detail": [result["error"] or result["stderr"] or result["stdout"] for result in cleanup_results],
-        "socket": str(socket_path),
-        "sockets": [str(socket) for socket in sockets],
-    }
 
 
 def _load_rubric(root: Path, skill: str, expected_ids: set[str]) -> tuple[dict[str, Any] | None, str | None]:
@@ -679,9 +572,6 @@ def _run_case(root: Path, skill: str, case_dir: Path, artifact_dir: Path, timeou
 
     fixture = root / "tests" / "fixtures" / skill / case_name
     skill_source = root / ".agents" / "skills" / skill
-    tmux_socket: Path | None = None
-    tmux_env: dict[str, str] = os.environ.copy()
-    tmux_state: dict[str, Any] = {"server_started": False, "sessions": []}
     execution: dict[str, Any] = {
         "returncode": None,
         "stdout": "",
@@ -705,106 +595,84 @@ def _run_case(root: Path, skill: str, case_dir: Path, artifact_dir: Path, timeou
         baseline_files = _snapshot_workspace(workspace)
 
         if visible:
-            if skill == "tmux-subagent":
-                tmux_socket, tmux_env, tmux_state = _prepare_tmux(workspace, case_name)
-                if tmux_socket is None:
-                    execution["error"] = "could not start isolated tmux server: " + str(tmux_state["start_error"])
-                elif not tmux_env.get("TMUX_PANE"):
-                    execution["error"] = "could not identify the main tmux pane: " + str(tmux_state.get("pane_error"))
             if execution["error"] is None:
                 execution = _run_command(
                     ["freehand", "--json", "-p", "-"],
                     workspace,
                     input_text=task,
-                    env=tmux_env,
                     timeout=timeout,
                 )
 
         changed_files = _changed_workspace_files(baseline_files, workspace)
 
         postchecks, postcheck_errors = _run_fixed_checks(
-            expected.get("post_run", []), workspace, timeout, "post-run", env=tmux_env
+            expected.get("post_run", []), workspace, timeout, "post-run"
         )
         case_report["errors"].extend(postcheck_errors)
         all_checks = prechecks + postchecks
 
-        try:
-            if execution["error"] is None and execution["returncode"] == 0:
-                _capture_tmux(tmux_socket, tmux_state, workspace, tmux_env)
-            runtime = collect_runtime_evidence(
-                workspace,
-                execution["stdout"],
-                execution["stderr"],
-                execution["returncode"],
-                tmux_state,
-                all_checks,
-                changed_files,
+        runtime = collect_runtime_evidence(
+            workspace,
+            execution["stdout"],
+            execution["stderr"],
+            execution["returncode"],
+            all_checks,
+            changed_files,
+        )
+        evidence = evidence_for_criteria(criteria, runtime, workspace)
+        cpu_verdicts = judge_cpu(criteria, evidence)
+        case_report["cpu_verdicts"] = cpu_verdicts
+        _write_json(artifacts / "evidence.json", evidence)
+        _write_json(artifacts / "runtime.json", runtime)
+        (artifacts / "stdout.jsonl").write_text(execution["stdout"], encoding="utf-8")
+        (artifacts / "stderr.txt").write_text(execution["stderr"], encoding="utf-8")
+        (artifacts / "prompt.md").write_text(task, encoding="utf-8")
+        _write_json(artifacts / "expected.json", expected)
+        if execution["error"]:
+            case_report["errors"].append(execution["error"])
+        if execution["returncode"] != 0:
+            case_report["errors"].append(
+                f"Freehand executor exited with code {execution['returncode']}"
             )
-            evidence = evidence_for_criteria(criteria, runtime, workspace)
-            cpu_verdicts = judge_cpu(criteria, evidence)
-            case_report["cpu_verdicts"] = cpu_verdicts
-            _write_json(artifacts / "evidence.json", evidence)
-            _write_json(artifacts / "runtime.json", runtime)
-            (artifacts / "stdout.jsonl").write_text(execution["stdout"], encoding="utf-8")
-            (artifacts / "stderr.txt").write_text(execution["stderr"], encoding="utf-8")
-            (artifacts / "prompt.md").write_text(task, encoding="utf-8")
-            _write_json(artifacts / "expected.json", expected)
-            if execution["error"]:
-                case_report["errors"].append(execution["error"])
-            if execution["returncode"] != 0:
-                case_report["errors"].append(
-                    f"Freehand executor exited with code {execution['returncode']}"
-                )
 
-            if llm_ids:
-                if rubric is None:
+        if llm_ids:
+            if rubric is None:
+                case_report["llm_verdicts"] = {criterion_id: False for criterion_id in llm_ids}
+            else:
+                judge_evidence = {
+                    "execution": runtime["execution"],
+                    "files": runtime["files"],
+                }
+                judge_task = _judge_prompt(root, task, rubric, judge_evidence)
+                with tempfile.TemporaryDirectory(prefix="skills100-judge-") as judge_name:
+                    judge_result = _run_command(
+                        ["freehand", "--json", "-p", "-"],
+                        Path(judge_name),
+                        input_text=judge_task,
+                        env=os.environ.copy(),
+                        timeout=timeout,
+                    )
+                (artifacts / "judge_stdout.jsonl").write_text(judge_result["stdout"], encoding="utf-8")
+                (artifacts / "judge_stderr.txt").write_text(judge_result["stderr"], encoding="utf-8")
+                try:
+                    if judge_result["error"]:
+                        raise ValueError(judge_result["error"])
+                    if judge_result["returncode"] != 0:
+                        raise ValueError(f"Freehand LLM judge exited with code {judge_result['returncode']}")
+                    case_report["llm_verdicts"] = parse_llm_response(
+                        extract_final_text(judge_result["stdout"]), llm_ids
+                    )
+                except ValueError as error:
                     case_report["llm_verdicts"] = {criterion_id: False for criterion_id in llm_ids}
-                else:
-                    judge_evidence = {
-                        "execution": runtime["execution"],
-                        "files": runtime["files"],
-                        "tmux": runtime["tmux"],
-                    }
-                    judge_task = _judge_prompt(root, task, rubric, judge_evidence)
-                    with tempfile.TemporaryDirectory(prefix="skills100-judge-") as judge_name:
-                        judge_result = _run_command(
-                            ["freehand", "--json", "-p", "-"],
-                            Path(judge_name),
-                            input_text=judge_task,
-                            env=os.environ.copy(),
-                            timeout=timeout,
-                        )
-                    (artifacts / "judge_stdout.jsonl").write_text(judge_result["stdout"], encoding="utf-8")
-                    (artifacts / "judge_stderr.txt").write_text(judge_result["stderr"], encoding="utf-8")
-                    try:
-                        if judge_result["error"]:
-                            raise ValueError(judge_result["error"])
-                        if judge_result["returncode"] != 0:
-                            raise ValueError(f"Freehand LLM judge exited with code {judge_result['returncode']}")
-                        case_report["llm_verdicts"] = parse_llm_response(
-                            extract_final_text(judge_result["stdout"]), llm_ids
-                        )
-                    except ValueError as error:
-                        case_report["llm_verdicts"] = {criterion_id: False for criterion_id in llm_ids}
-                        case_report["errors"].append(f"LLM judge failed: {error}")
+                    case_report["errors"].append(f"LLM judge failed: {error}")
 
-            executor_ok = execution["returncode"] == 0 and execution["error"] is None
-            case_report["executor_ok"] = executor_ok
-            case_report["tmux"] = tmux_state
-            case_report["overall"] = (
-                "PASS"
-                if executor_ok and combine_verdicts(cpu_verdicts, case_report["llm_verdicts"])
-                else "FAIL"
-            )
-        finally:
-            if tmux_socket is not None:
-                _capture_tmux(tmux_socket, tmux_state, workspace, tmux_env)
-                cleanup = _stop_tmux(tmux_socket, workspace, tmux_env)
-                case_report["tmux_cleanup"] = cleanup
-                if not cleanup["stopped"]:
-                    case_report["errors"].append("could not stop isolated tmux test server")
-                    case_report["overall"] = "FAIL"
-                _write_json(artifacts / "tmux.json", {"state": tmux_state, "cleanup": cleanup})
+        executor_ok = execution["returncode"] == 0 and execution["error"] is None
+        case_report["executor_ok"] = executor_ok
+        case_report["overall"] = (
+            "PASS"
+            if executor_ok and combine_verdicts(cpu_verdicts, case_report["llm_verdicts"])
+            else "FAIL"
+        )
 
     _write_json(artifacts / "verdict.json", case_report)
     return case_report

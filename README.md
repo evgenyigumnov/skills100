@@ -1,8 +1,8 @@
-# Freehand Skills 100
+# Local GPU Agent Skills 100
 
 Languages: **English** | [Русский](README.ru.md) | [Español](README.es.md) | [中文](README.zh.md) | [हिन्दी](README.hi.md) | [Français](README.fr.md) | [العربية](README.ar.md)
 
-Thirteen short project skills live in `.agents/skills/`. Each `SKILL.md` is limited to 100 words and has fixed test cases under `tests/`.
+Twelve compact, portable agent skills for local LLMs running on your own GPU. Each `SKILL.md` stays under 100 words to keep prompt overhead low and leave more context for the task. They are designed for minimalist harnesses such as [Pi](https://github.com/badlogic/pi-mono), [Oh My Pi (OMP)](https://github.com/can1357/oh-my-pi), and [Microsoft FreeHand](https://github.com/microsoft/FreeHand).
 
 ## Install a skill
 
@@ -20,7 +20,6 @@ Install an individual skill with the [`skills` CLI](https://github.com/vercel-la
 | [`receiving-code-review`](.agents/skills/receiving-code-review/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill receiving-code-review` | Assess review feedback against source, tests, and evidence. |
 | [`research`](.agents/skills/research/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill research` | Verify research against primary sources and save linked findings. |
 | [`tdd`](.agents/skills/tdd/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill tdd` | Drive a behavior change with a failing public test before implementation. |
-| [`tmux-subagent`](.agents/skills/tmux-subagent/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill tmux-subagent` | Start an interactive worker and receive its completion message in the main tmux session. |
 | [`verification-before-completion`](.agents/skills/verification-before-completion/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill verification-before-completion` | Verify completed work and report results from recorded evidence. |
 | [`writing-plans`](.agents/skills/writing-plans/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill writing-plans` | Draft implementation plans grounded in repository evidence. |
 
@@ -34,20 +33,12 @@ To make verification consistent, add a rule like this to the repository's `AGENT
 
 ## Requirements
 
-- Python 3 with its standard library; this repository has no Python packages to install.
-- Freehand CLI with a working provider for executor and LLM-judge runs.
-- tmux for the `tmux-subagent` skill and its isolated-session test.
+- Python 3 and its standard library; no Python packages are needed for repository checks.
+- Microsoft FreeHand CLI (`freehand`) with a configured provider for end-to-end checks only.
 
-Verified in this workspace: Python 3.14.4, Freehand CLI 0.1.5, and tmux 3.6. Check the installed tools with:
+The skills are portable and can be installed into compatible harnesses. The repository’s current end-to-end runner uses Microsoft FreeHand to check skill discovery, run each task, and judge LLM criteria.
 
-```bash
-python3 --version
-freehand --version
-tmux -V
-freehand status
-```
-
-Run the main Freehand from inside tmux and from the repository root. Trust the folder when prompted so it loads project skills. Confirm discovery with `freehand skills`.
+Run checks from the repository root and trust the folder in FreeHand when prompted. Confirm skill discovery with `freehand skills`.
 
 ## Run checks
 
@@ -57,9 +48,9 @@ python3 -m unittest discover -s tests -v
 python3 scripts/test_skills.py --all
 ```
 
-Run one skill's end-to-end cases with `python3 scripts/test_skills.py --skill bugfix`, replacing `bugfix` with a directory under `.agents/skills/`. The runner checks skill discovery, starts `freehand --json -p -`, applies exact CPU oracles, and starts a separate Freehand judge for criteria assigned to `llm`. A Freehand launch or judge error fails the case.
+Run one skill’s end-to-end cases with `python3 scripts/test_skills.py --skill bugfix`, replacing `bugfix` with a directory under `.agents/skills/`. The runner launches `freehand --json -p -`, applies exact CPU oracles, and starts a separate Microsoft FreeHand judge for `llm` criteria. This harness is used for repository checks; it is not required when using the skills.
 
-Python tests and the word checker need no provider credentials. End-to-end runs require Freehand authentication and a trusted repository folder. Only the `tmux-subagent` cases require tmux.
+Python tests and the word checker need no provider credentials. End-to-end runs require a configured FreeHand provider and a trusted repository folder.
 
 ## Test data and reports
 

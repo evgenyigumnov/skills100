@@ -1,8 +1,8 @@
-# Freehand Skills 100
+# Local GPU Agent Skills 100
 
 Languages: [English](README.md) | [Русский](README.ru.md) | [Español](README.es.md) | [中文](README.zh.md) | [हिन्दी](README.hi.md) | **Français** | [العربية](README.ar.md)
 
-Treize skills courtes du projet se trouvent dans `.agents/skills/`. Chaque fichier `SKILL.md` est limité à 100 mots et dispose de cas de test fixes dans `tests/`.
+Douze skills d’agent compactes et portables pour des LLM exécutés sur votre GPU local. Chaque `SKILL.md` reste sous 100 mots afin de limiter le contexte utilisé et de le réserver à la tâche. Elles sont conçues pour des harness minimalistes comme [Pi](https://github.com/badlogic/pi-mono), [Oh My Pi (OMP)](https://github.com/can1357/oh-my-pi) et [Microsoft FreeHand](https://github.com/microsoft/FreeHand).
 
 ## Installer une skill
 
@@ -20,26 +20,17 @@ Installez une skill individuellement avec la CLI [`skills`](https://github.com/v
 | [`receiving-code-review`](.agents/skills/receiving-code-review/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill receiving-code-review` | Évaluer les commentaires de revue à partir du code source, des tests et des éléments disponibles. |
 | [`research`](.agents/skills/research/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill research` | Vérifier les recherches auprès de sources primaires et enregistrer les résultats avec leurs liens. |
 | [`tdd`](.agents/skills/tdd/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill tdd` | Piloter un changement de comportement en commençant par un test public en échec. |
-| [`tmux-subagent`](.agents/skills/tmux-subagent/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill tmux-subagent` | Déléguer une tâche délimitée à un intervenant isolé. Exécutez cette skill dans une session tmux. |
 | [`verification-before-completion`](.agents/skills/verification-before-completion/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill verification-before-completion` | Vérifier le travail terminé et en communiquer les résultats à partir des éléments enregistrés. |
 | [`writing-plans`](.agents/skills/writing-plans/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill writing-plans` | Rédiger des plans de mise en œuvre fondés sur les éléments du dépôt. |
 
 ## Prérequis
 
-- Python 3 et sa bibliothèque standard ; ce dépôt ne nécessite l’installation d’aucun paquet Python.
-- Freehand CLI avec un fournisseur fonctionnel pour les exécutions de l’agent et du juge LLM.
-- tmux pour la skill `tmux-subagent` et son test en session isolée.
+- Python 3 et sa bibliothèque standard ; les vérifications du dépôt ne nécessitent aucun paquet Python.
+- La CLI Microsoft FreeHand (`freehand`) avec un fournisseur configuré est requise uniquement pour les tests de bout en bout.
 
-Dans cet espace de travail, Python 3.14.4, Freehand CLI 0.1.5 et tmux 3.6 ont été vérifiés. Vérifiez les outils installés avec :
+Les skills sont portables et peuvent être installées dans des harness compatibles. Le lanceur de tests actuel utilise Microsoft FreeHand pour vérifier la détection des skills, exécuter chaque tâche et évaluer les critères LLM.
 
-```bash
-python3 --version
-freehand --version
-tmux -V
-freehand status
-```
-
-Lancez Freehand depuis la racine du dépôt et, lorsqu’il le demande, faites confiance à ce dossier afin qu’il charge les skills du projet. Vérifiez leur détection avec `freehand skills`.
+Lancez les vérifications depuis la racine du dépôt et faites confiance à ce dossier dans FreeHand lorsqu’il le demande. Confirmez la détection avec `freehand skills`.
 
 ## Lancer les vérifications
 
@@ -49,9 +40,9 @@ python3 -m unittest discover -s tests -v
 python3 scripts/test_skills.py --all
 ```
 
-Pour lancer les cas de bout en bout d’une skill, exécutez `python3 scripts/test_skills.py --skill bugfix` en remplaçant `bugfix` par un répertoire de `.agents/skills/`. Le lanceur vérifie la détection de la skill, démarre `freehand --json -p -`, applique des oracles CPU exacts et lance un juge Freehand distinct pour les critères `llm`. Une erreur au démarrage de Freehand ou du juge fait échouer le cas.
+Lancez les cas de bout en bout d’une skill avec `python3 scripts/test_skills.py --skill bugfix`, en remplaçant `bugfix` par un répertoire de `.agents/skills/`. Le lanceur démarre `freehand --json -p -`, applique des oracles CPU exacts et lance un juge Microsoft FreeHand distinct pour les critères `llm`. Ce harness sert aux vérifications du dépôt ; il n’est pas requis pour utiliser les skills.
 
-Les tests Python et le vérificateur de mots ne nécessitent pas d’identifiants de fournisseur. Les exécutions de bout en bout nécessitent une authentification Freehand et un dossier de dépôt approuvé. Seuls les cas `tmux-subagent` nécessitent tmux.
+Les tests Python et le vérificateur de mots ne nécessitent aucun identifiant de fournisseur. Les tests de bout en bout nécessitent un fournisseur FreeHand configuré et un dossier de dépôt approuvé.
 
 ## Données de test et rapports
 

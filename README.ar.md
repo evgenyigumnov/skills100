@@ -1,8 +1,8 @@
-# Freehand Skills 100
+# Local GPU Agent Skills 100
 
 Languages: [English](README.md) | [Русский](README.ru.md) | [Español](README.es.md) | [中文](README.zh.md) | [हिन्दी](README.hi.md) | [Français](README.fr.md) | **العربية**
 
-توجد ثلاث عشرة مهارة قصيرة للمشروع في `.agents/skills/`. لا يتجاوز كل ملف `SKILL.md` مئة كلمة، وله حالات اختبار ثابتة في `tests/`.
+اثنتا عشرة مهارة وكيلة موجزة وقابلة للنقل لنماذج LLM التي تعمل على GPU محلي. لا يتجاوز كل `SKILL.md` مئة كلمة لتقليل استهلاك السياق وإبقاء مساحة للمهمة. صُممت هذه المهارات لتناسب أطر العمل البسيطة مثل [Pi](https://github.com/badlogic/pi-mono) و[Oh My Pi (OMP)](https://github.com/can1357/oh-my-pi) و[Microsoft FreeHand](https://github.com/microsoft/FreeHand).
 
 ## تثبيت مهارة
 
@@ -20,26 +20,17 @@ Languages: [English](README.md) | [Русский](README.ru.md) | [Español](RE
 | [`receiving-code-review`](.agents/skills/receiving-code-review/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill receiving-code-review` | يقيّم ملاحظات مراجعة الشيفرة بالاستناد إلى المصدر والاختبارات والأدلة. |
 | [`research`](.agents/skills/research/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill research` | يتحقق من البحث عبر المصادر الأولية ويحفظ النتائج مع روابطها. |
 | [`tdd`](.agents/skills/tdd/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill tdd` | يقود تغييرًا في السلوك بدءًا باختبار عام يفشل. |
-| [`tmux-subagent`](.agents/skills/tmux-subagent/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill tmux-subagent` | يفوّض مهمة محددة النطاق إلى عامل معزول. شغّل هذه المهارة داخل جلسة tmux. |
 | [`verification-before-completion`](.agents/skills/verification-before-completion/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill verification-before-completion` | يتحقق من العمل المكتمل ويعرض النتائج استنادًا إلى الأدلة المسجّلة. |
 | [`writing-plans`](.agents/skills/writing-plans/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill writing-plans` | يكتب خطط تنفيذ تستند إلى أدلة المستودع. |
 
 ## المتطلبات
 
-- Python 3 ومكتبته القياسية؛ لا يحتاج هذا المستودع إلى تثبيت حزم Python.
-- Freehand CLI مع مزوّد يعمل لتشغيل المنفّذ ومقيّم LLM.
-- tmux لمهارة `tmux-subagent` واختبارها في جلسة معزولة.
+- Python 3 ومكتبته القياسية؛ لا تحتاج فحوصات المستودع إلى حزم Python.
+- لا يلزم إلا لاختبارات النهاية إلى النهاية CLI الخاص بـ Microsoft FreeHand (`freehand`) مع مزوّد مُعدّ.
 
-تم التحقق في مساحة العمل هذه من Python 3.14.4 وFreehand CLI 0.1.5 وtmux 3.6. تحقّق من الأدوات المثبّتة باستخدام:
+المهارات قابلة للنقل ويمكن تثبيتها في أطر عمل متوافقة. يستخدم مشغّل الاختبارات الحالي في المستودع Microsoft FreeHand للتحقق من اكتشاف المهارات وتنفيذ المهام وتقييم معايير LLM.
 
-```bash
-python3 --version
-freehand --version
-tmux -V
-freehand status
-```
-
-شغّل Freehand من جذر المستودع، ووافق على الوثوق بهذا المجلد عند ظهور الطلب كي يحمّل مهارات المشروع. تأكد من اكتشافها باستخدام `freehand skills`.
+شغّل الفحوصات من جذر المستودع، ووافق على الوثوق بهذا المجلد في FreeHand عند الطلب. تأكد من اكتشاف المهارات باستخدام `freehand skills`.
 
 ## تشغيل الفحوصات
 
@@ -49,9 +40,9 @@ python3 -m unittest discover -s tests -v
 python3 scripts/test_skills.py --all
 ```
 
-لتشغيل حالات الاختبار الشاملة لمهارة واحدة، نفّذ `python3 scripts/test_skills.py --skill bugfix` واستبدل `bugfix` باسم مجلد ضمن `.agents/skills/`. يتحقق المشغّل من اكتشاف المهارة، ويشغّل `freehand --json -p -`، ويطبّق قواعد CPU الدقيقة، ويشغّل مقيّم Freehand منفصلًا للمعايير من نوع `llm`. يؤدي تعذّر تشغيل Freehand أو المقيّم إلى فشل الحالة.
+لتشغيل اختبارات النهاية إلى النهاية لمهارة واحدة، نفّذ `python3 scripts/test_skills.py --skill bugfix` واستبدل `bugfix` باسم مجلد ضمن `.agents/skills/`. يشغّل البرنامج `freehand --json -p -`، ويطبّق قواعد CPU الدقيقة، ويشغّل مقيّم Microsoft FreeHand منفصلًا لمعايير `llm`. يُستخدم هذا الإطار لفحص المستودع؛ ولا يلزم عند استخدام المهارات.
 
-لا تحتاج اختبارات Python ومدقّق عدد الكلمات إلى بيانات اعتماد المزوّد. تتطلب عمليات التشغيل الشاملة المصادقة في Freehand والوثوق بمجلد المستودع. حالات `tmux-subagent` وحدها تحتاج إلى tmux.
+لا تحتاج اختبارات Python ومدقّق الكلمات إلى بيانات اعتماد مزوّد. تتطلب اختبارات النهاية إلى النهاية مزوّد FreeHand مُعدًّا ومجلد مستودع موثوقًا.
 
 ## بيانات الاختبار والتقارير
 
