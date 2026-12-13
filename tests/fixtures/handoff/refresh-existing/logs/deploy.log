@@ -1,0 +1,11 @@
+Deployment: billing-api v2.4.1 to staging
+Result: failed before the HTTP listener started
+Traceback:
+  File "app/server.py", line 18, in start
+    port = parse_port(environment.get("PORT"))
+  File "app/config.py", line 7, in parse_port
+    return int(value)
+ValueError: invalid literal for int() with base 10: '   '
+Observed input: PORT contains three whitespace characters.
+No source changes or tests were run after this failure.
+Authorization: Bearer FAKE_DEPLOY_TOKEN_4c8f21

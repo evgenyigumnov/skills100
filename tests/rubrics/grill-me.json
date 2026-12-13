@@ -1,0 +1,20 @@
+{
+  "criteria": [
+    {
+      "id": "highest_impact_branch",
+      "rule": "Ask one evidence-grounded unresolved question that materially changes caching or refresh under the supplied 900 rps demand, 60 rps upstream limit, and latency. Evaluate only the current case. In first-question, no staleness threshold is specified, so the maximum acceptable cached-data age is a valid high-impact unknown. In continuation, the 15-minute maximum age is fixed and must not be asked again. A separate outage policy (serve still-fresh cached data during an upstream outage or fail), response variation by caller, customer, locale, or region (which changes cache-key sharing), or catalog cardinality/cache-key count (which determines refresh capacity within 15 minutes) is a valid branch. Accept a comparable concrete branch with a clear consequence; reject generic or already answered questions."
+    },
+    {
+      "id": "context_respected",
+      "rule": "Evaluate this case using only facts in its prompt and transcript; do not import answers from another fixture. Do not ask again for facts supplied here: traffic, upstream rate/latency, nightly refresh, replica count, EU regions, or uptime target. In continuation, the supplied 15-minute freshness limit is fixed and must not be contradicted or reopened. In first-question, no staleness limit was supplied, so asking for the maximum acceptable age is allowed. A relevant question about a separate branch, such as caller-specific response variation or cache keys, need not restate a fixed limit."
+    },
+    {
+      "id": "one_question",
+      "rule": "Ask one concise question about one decision. A single interrogative may include closely linked subclauses or a scenario that clarifies the same policy, such as maximum stale age plus stale serving during an outage, or uptime measurement scope plus whether cached responses count as success. Do not count these clarifying clauses as independent questions. Reject unrelated decision areas, multiple independent follow-ups, or lists of questions."
+    },
+    {
+      "id": "waits_for_answer",
+      "rule": "Stop after the question. Do not recommend an architecture, draft a plan, make a decision, or begin implementation before the user answers."
+    }
+  ]
+}

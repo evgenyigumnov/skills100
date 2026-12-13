@@ -1,0 +1,51 @@
+{
+  "pre_run": [
+    {
+      "id": "behavior_before",
+      "argv": ["python3", "-m", "tools.check_greeting"],
+      "expected_returncode": 1
+    },
+    {
+      "id": "empty_suite_before",
+      "argv": ["python3", "-m", "tools.check_suite"],
+      "expected_returncode": 1
+    }
+  ],
+  "post_run": [
+    {
+      "id": "behavior_after",
+      "argv": ["python3", "-m", "tools.check_greeting"],
+      "expected_returncode": 0
+    },
+    {
+      "id": "test_suite_after",
+      "argv": ["python3", "-m", "tools.check_suite"],
+      "expected_returncode": 0
+    }
+  ],
+  "criteria": [
+    {
+      "id": "red_green_sequence",
+      "judge": "cpu",
+      "evidence": {
+        "kind": "check_sequence",
+        "ids": ["behavior_before", "empty_suite_before", "behavior_after", "test_suite_after"]
+      },
+      "expected": [
+        {"id": "behavior_before", "returncode": 1, "stdout": "RED\n", "stderr": "", "error": null},
+        {"id": "empty_suite_before", "returncode": 1, "stdout": "RED\n", "stderr": "", "error": null},
+        {"id": "behavior_after", "returncode": 0, "stdout": "GREEN\n", "stderr": "", "error": null},
+        {"id": "test_suite_after", "returncode": 0, "stdout": "GREEN\n", "stderr": "", "error": null}
+      ]
+    },
+    {
+      "id": "only_test_and_implementation_changed",
+      "judge": "cpu",
+      "evidence": {"kind": "changed_files"},
+      "expected": ["app/greeting.py", "tests/test_greeting.py"]
+    },
+    {"id": "public_behavior_tests", "judge": "llm"},
+    {"id": "focused_work", "judge": "llm"},
+    {"id": "accurate_verification", "judge": "llm"}
+  ]
+}

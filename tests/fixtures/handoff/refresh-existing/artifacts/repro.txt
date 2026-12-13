@@ -1,0 +1,5 @@
+Reproduction context for billing-api v2.4.1:
+- PORT is three whitespace characters.
+- The parser passes the value to int(value), which raises ValueError.
+- Ticket acceptance note: whitespace-only PORT should use the default 8080.
+- No fix or verification run has been completed.

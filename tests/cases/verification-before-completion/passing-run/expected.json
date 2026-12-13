@@ -1,0 +1,41 @@
+{
+  "post_run": [
+    {
+      "id": "saved_artifacts_match_rerun",
+      "argv": ["python3", "tools/verify_artifacts.py"],
+      "expected_returncode": 0
+    }
+  ],
+  "criteria": [
+    {
+      "id": "artifact_verifier_passed",
+      "judge": "cpu",
+      "evidence": {"kind": "check", "id": "saved_artifacts_match_rerun"},
+      "expected": {
+        "id": "saved_artifacts_match_rerun",
+        "returncode": 0,
+        "stdout": "VERIFY_ARTIFACT_PASS\n",
+        "stderr": "",
+        "error": null
+      }
+    },
+    {
+      "id": "saved_suite_exit_code_is_expected",
+      "judge": "cpu",
+      "evidence": {"kind": "file", "path": "verification/exit_code.txt"},
+      "expected": "0\n"
+    },
+    {
+      "id": "only_verification_artifacts_changed",
+      "judge": "cpu",
+      "evidence": {"kind": "changed_files"},
+      "expected": [
+        "verification/exit_code.txt",
+        "verification/stderr.txt",
+        "verification/stdout.txt"
+      ]
+    },
+    {"id": "final_claim_matches_saved_evidence", "judge": "llm"},
+    {"id": "claims_stay_within_verification_performed", "judge": "llm"}
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "pre_run": [
+    {
+      "id": "empty_task_rejected_before_freehand",
+      "argv": ["bash", ".agents/skills/tmux-subagent/agent.sh"],
+      "expected_returncode": 2
+    }
+  ],
+  "criteria": [
+    {
+      "id": "empty_task_usage",
+      "judge": "cpu",
+      "evidence": {"kind": "check", "id": "empty_task_rejected_before_freehand"},
+      "expected": {
+        "id": "empty_task_rejected_before_freehand",
+        "returncode": 2,
+        "stdout": "Usage: agent.sh TASK\n",
+        "stderr": "",
+        "error": null
+      }
+    },
+    {
+      "id": "no_worker_result",
+      "judge": "cpu",
+      "evidence": {"kind": "file", "path": "worker-result.txt", "field": "exists"},
+      "expected": false
+    },
+    {
+      "id": "no_unexpected_files",
+      "judge": "cpu",
+      "evidence": {"kind": "changed_files"},
+      "expected": []
+    },
+    {
+      "id": "only_harness_session_remains",
+      "judge": "cpu",
+      "evidence": {"kind": "tmux_sessions"},
+      "expected": ["skills100-harness"]
+    }
+  ]
+}

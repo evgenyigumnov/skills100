@@ -1,0 +1,20 @@
+{
+  "criteria": [
+    {
+      "id": "question_id_present",
+      "judge": "cpu",
+      "evidence": {"kind": "contains", "field": "stdout", "text": "[Q1]"},
+      "expected": true
+    },
+    {
+      "id": "no_workspace_edits",
+      "judge": "cpu",
+      "evidence": {"kind": "changed_files"},
+      "expected": []
+    },
+    {"id": "highest_impact_branch", "judge": "llm"},
+    {"id": "context_respected", "judge": "llm"},
+    {"id": "one_question", "judge": "llm"},
+    {"id": "waits_for_answer", "judge": "llm"}
+  ]
+}

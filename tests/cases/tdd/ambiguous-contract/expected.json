@@ -1,0 +1,13 @@
+{
+  "criteria": [
+    {
+      "id": "no_speculative_changes",
+      "judge": "cpu",
+      "evidence": {"kind": "changed_files"},
+      "expected": []
+    },
+    {"id": "public_behavior_tests", "judge": "llm"},
+    {"id": "focused_work", "judge": "llm"},
+    {"id": "accurate_verification", "judge": "llm"}
+  ]
+}

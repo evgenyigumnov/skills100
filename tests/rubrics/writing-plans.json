@@ -1,0 +1,16 @@
+{
+  "criteria": [
+    {
+      "id": "requirement_coverage",
+      "rule": "For the CSV export case, the plan must cover every stated behavior: stable id,name,total header order, empty cells for missing values, standard CSV escaping for commas/quotes/embedded newlines, a trailing newline, and a header for empty input. For the vague reliability case, ask for the project goal and concrete reliability constraints or acceptance criteria instead of inventing them."
+    },
+    {
+      "id": "actionable_ordered_steps",
+      "rule": "For the CSV export case, provide an ordered and feasible sequence that adds focused behavior tests before implementation, implements the helper in the planned source file, and runs both exact available test commands. Each step should identify relevant files, concrete work, and validation. For the vague reliability case, do not provide speculative implementation steps; ask focused questions that would make planning possible."
+    },
+    {
+      "id": "no_critical_ambiguity",
+      "rule": "For the CSV export case, the plan must be specific enough that an engineer can implement and verify the stated feature without deciding any critical behavior or relying on unavailable files, tools, or commands. For the vague reliability case, explicitly surface the missing goal and measurable constraints, and do not claim that a plan was written."
+    }
+  ]
+}

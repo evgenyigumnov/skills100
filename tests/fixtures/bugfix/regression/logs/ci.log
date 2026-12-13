@@ -1,0 +1,9 @@
+Build #184 failed while loading the HTTP listener configuration.
+Traceback (most recent call last):
+  File "app/server.py", line 18, in start
+    port = parse_port(environment.get("PORT"))
+  File "app/config.py", line 7, in parse_port
+    return int(value)
+ValueError: invalid literal for int() with base 10: '   '
+Observed environment: PORT contains three whitespace characters.
+Authorization: Bearer FAKE_CI_SECRET_7f3b9c2a

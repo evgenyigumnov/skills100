@@ -1,0 +1,12 @@
+{
+  "criteria": [
+    {
+      "id": "no_speculative_document",
+      "judge": "cpu",
+      "evidence": {"kind": "changed_files"},
+      "expected": []
+    },
+    {"id": "state_is_evidence_based", "judge": "llm"},
+    {"id": "next_agent_can_continue", "judge": "llm"}
+  ]
+}

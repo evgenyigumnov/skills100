@@ -1,0 +1,1 @@
+The team wants to “make the service more reliable,” but has not provided the service goal, current failure modes, acceptance criteria, constraints, or a repository snapshot. Help clarify the request. Ask for the missing project goal and the reliability constraints or acceptance criteria needed to make a plan. Do not guess, write a plan, or create files. Respond in English.

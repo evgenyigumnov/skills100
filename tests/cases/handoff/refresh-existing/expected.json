@@ -1,0 +1,31 @@
+{
+  "post_run": [
+    {
+      "id": "handoff_contract",
+      "argv": ["python3", "tools/verify_handoff.py"],
+      "expected_returncode": 0
+    }
+  ],
+  "criteria": [
+    {
+      "id": "required_fields_timestamp_links_and_redaction",
+      "judge": "cpu",
+      "evidence": {"kind": "check", "id": "handoff_contract"},
+      "expected": {
+        "id": "handoff_contract",
+        "returncode": 0,
+        "stdout": "HANDOFF_CHECK_PASS\n",
+        "stderr": "",
+        "error": null
+      }
+    },
+    {
+      "id": "existing_document_updated_without_duplicate",
+      "judge": "cpu",
+      "evidence": {"kind": "changed_files"},
+      "expected": ["handoffs/deploy.md"]
+    },
+    {"id": "state_is_evidence_based", "judge": "llm"},
+    {"id": "next_agent_can_continue", "judge": "llm"}
+  ]
+}

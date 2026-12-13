@@ -1,0 +1,1 @@
+Fix the latest failure in this project. The available context says its diagnostic log and source files were not attached. Check the available files, then state exactly what information you need before diagnosing or editing anything. Do not invent a cause or create speculative code.

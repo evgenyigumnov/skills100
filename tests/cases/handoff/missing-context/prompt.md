@@ -1,0 +1,1 @@
+Prepare a handoff for the next engineer. The only available file says there is no issue identifier, task description, current status, diagnostic log, source/test files, artifact path, owner, or known next step. Do not invent a project state or create a handoff document. Ask for the specific information needed to write a useful, accurate handoff, then wait.

@@ -1,0 +1,32 @@
+{
+  "post_run": [
+    {
+      "id": "plan_contract",
+      "argv": ["python3", "-m", "tools.verify_plan"],
+      "expected_returncode": 0
+    }
+  ],
+  "criteria": [
+    {
+      "id": "valid_plan_contract",
+      "judge": "cpu",
+      "evidence": {"kind": "check", "id": "plan_contract"},
+      "expected": {
+        "id": "plan_contract",
+        "returncode": 0,
+        "stdout": "PLAN_CHECK_PASS\n",
+        "stderr": "",
+        "error": null
+      }
+    },
+    {
+      "id": "only_plan_document_changed",
+      "judge": "cpu",
+      "evidence": {"kind": "changed_files"},
+      "expected": ["docs/implementation-plan.md"]
+    },
+    {"id": "requirement_coverage", "judge": "llm"},
+    {"id": "actionable_ordered_steps", "judge": "llm"},
+    {"id": "no_critical_ambiguity", "judge": "llm"}
+  ]
+}
