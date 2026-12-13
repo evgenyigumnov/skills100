@@ -1,0 +1,55 @@
+# Freehand Skills 100
+
+Languages: [English](README.md) | [Русский](README.ru.md) | **Español** | [中文](README.zh.md) | [हिन्दी](README.hi.md) | [Français](README.fr.md) | [العربية](README.ar.md)
+
+En `.agents/skills/` hay ocho skills breves del proyecto. Cada archivo `SKILL.md` tiene un máximo de 100 palabras y cuenta con casos de prueba fijos en `tests/`.
+
+## Instalar una skill
+
+Instala una skill individual con la CLI [`skills`](https://github.com/vercel-labs/skills):
+
+| Skill | Comando | Descripción |
+| --- | --- | --- |
+| `bugfix` | `npx skills add evgenyigumnov/skills100 --skill bugfix` | Reproduce un fallo de software a partir de los registros y aplica la corrección mínima verificada. |
+| `grill-me` | `npx skills add evgenyigumnov/skills100 --skill grill-me` | Hace preguntas concretas para descubrir las incógnitas que pueden cambiar una decisión antes de recomendar una solución. |
+| `handoff` | `npx skills add evgenyigumnov/skills100 --skill handoff` | Prepara un traspaso basado en pruebas que otro ingeniero puede continuar. |
+| `receiving-code-review` | `npx skills add evgenyigumnov/skills100 --skill receiving-code-review` | Evalúa los comentarios de revisión a partir del código fuente, las pruebas y las pruebas disponibles. |
+| `tdd` | `npx skills add evgenyigumnov/skills100 --skill tdd` | Guía un cambio de comportamiento empezando por una prueba pública que falla. |
+| `tmux-subagent` | `npx skills add evgenyigumnov/skills100 --skill tmux-subagent` | Delega una tarea acotada a un trabajador aislado. Ejecuta esta skill dentro de una sesión de tmux. |
+| `verification-before-completion` | `npx skills add evgenyigumnov/skills100 --skill verification-before-completion` | Verifica el trabajo terminado e informa de los resultados a partir de pruebas registradas. |
+| `writing-plans` | `npx skills add evgenyigumnov/skills100 --skill writing-plans` | Redacta planes de implementación basados en la evidencia del repositorio. |
+
+## Requisitos
+
+- Python 3 con su biblioteca estándar; este repositorio no requiere instalar paquetes de Python.
+- Freehand CLI con un proveedor operativo para ejecutar el agente y el evaluador LLM.
+- tmux para la skill `tmux-subagent` y su prueba con una sesión aislada.
+
+En este entorno se verificaron Python 3.14.4, Freehand CLI 0.1.5 y tmux 3.6. Comprueba las herramientas instaladas con:
+
+```bash
+python3 --version
+freehand --version
+tmux -V
+freehand status
+```
+
+Ejecuta Freehand desde la raíz del repositorio y, cuando te lo solicite, marca la carpeta como confiable para que cargue las skills del proyecto. Confirma que las detecta con `freehand skills`.
+
+## Ejecutar las comprobaciones
+
+```bash
+python3 scripts/check_skill_words.py
+python3 -m unittest discover -s tests -v
+python3 scripts/test_skills.py --all
+```
+
+Para ejecutar los casos de extremo a extremo de una skill, usa `python3 scripts/test_skills.py --skill bugfix` y sustituye `bugfix` por un directorio de `.agents/skills/`. El ejecutor comprueba que la skill se detecte, inicia `freehand --json -p -`, aplica oráculos CPU exactos y lanza un evaluador Freehand independiente para los criterios `llm`. Si falla el inicio de Freehand o del evaluador, el caso se considera fallido.
+
+Las pruebas de Python y el comprobador de palabras no necesitan credenciales del proveedor. Las ejecuciones de extremo a extremo requieren autenticación de Freehand y que la carpeta del repositorio sea de confianza. Solo los casos de `tmux-subagent` requieren tmux.
+
+## Datos de prueba e informes
+
+Cada caso incluye `prompt.md` y `expected.json`; las fixtures se copian a un espacio de trabajo temporal aislado. Cada criterio tiene un único evaluador: `cpu` compara las pruebas con un oráculo exacto y `llm` usa únicamente la rúbrica asignada y las pruebas recopiladas.
+
+Los informes se guardan en `artifacts/test-runs/<UTC timestamp>-<pid>/`. `report.json` contiene el resultado general y los resultados de cada caso. El directorio de cada caso incluye sus pruebas, una instantánea del entorno de ejecución, la salida del ejecutor y del evaluador, los datos esperados y `verdict.json`. Los artefactos se conservan después de eliminar el espacio de trabajo temporal.

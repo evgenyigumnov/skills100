@@ -1,5 +1,7 @@
 # Freehand Skills 100
 
+Languages: **English** | [Русский](README.ru.md) | [Español](README.es.md) | [中文](README.zh.md) | [हिन्दी](README.hi.md) | [Français](README.fr.md) | [العربية](README.ar.md)
+
 Eight short project skills live in `.agents/skills/`. Each `SKILL.md` is limited to 100 words and has fixed test cases under `tests/`.
 
 ## Install a skill
