@@ -10,19 +10,19 @@ Install an individual skill with the [`skills` CLI](https://github.com/vercel-la
 
 | Skill | Command | Description |
 | --- | --- | --- |
-| `architecture` | `npx skills add evgenyigumnov/skills100 --skill architecture` | Design new system architecture and analyze module boundaries, dependencies, coupling, and testability. |
-| `bugfix` | `npx skills add evgenyigumnov/skills100 --skill bugfix` | Reproduce a software failure from logs and make the smallest verified fix. |
-| `git-worktrees` | `npx skills add evgenyigumnov/skills100 --skill git-worktrees` | Create isolated Git worktrees and branches for independent development and experiments. |
-| `grill-me` | `npx skills add evgenyigumnov/skills100 --skill grill-me` | Ask focused questions to uncover decision-critical unknowns before recommending a solution. |
-| `handoff` | `npx skills add evgenyigumnov/skills100 --skill handoff` | Prepare an evidence-based handoff another engineer can continue. |
-| `merge-conflicts` | `npx skills add evgenyigumnov/skills100 --skill merge-conflicts` | Resolve Git conflicts while preserving both branches' intent and verifying the result. |
-| `prototype` | `npx skills add evgenyigumnov/skills100 --skill prototype` | Build a minimal executable prototype to test a technical or product hypothesis. |
-| `receiving-code-review` | `npx skills add evgenyigumnov/skills100 --skill receiving-code-review` | Assess review feedback against source, tests, and evidence. |
-| `research` | `npx skills add evgenyigumnov/skills100 --skill research` | Verify research against primary sources and save linked findings. |
-| `tdd` | `npx skills add evgenyigumnov/skills100 --skill tdd` | Drive a behavior change with a failing public test before implementation. |
-| `tmux-subagent` | `npx skills add evgenyigumnov/skills100 --skill tmux-subagent` | Start an interactive worker and receive its completion message in the main tmux session. |
-| `verification-before-completion` | `npx skills add evgenyigumnov/skills100 --skill verification-before-completion` | Verify completed work and report results from recorded evidence. |
-| `writing-plans` | `npx skills add evgenyigumnov/skills100 --skill writing-plans` | Draft implementation plans grounded in repository evidence. |
+| [`architecture`](.agents/skills/architecture/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill architecture` | Design new system architecture and analyze module boundaries, dependencies, coupling, and testability. |
+| [`bugfix`](.agents/skills/bugfix/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill bugfix` | Reproduce a software failure from logs and make the smallest verified fix. |
+| [`git-worktrees`](.agents/skills/git-worktrees/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill git-worktrees` | Create isolated Git worktrees and branches for independent development and experiments. |
+| [`grill-me`](.agents/skills/grill-me/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill grill-me` | Ask focused questions to uncover decision-critical unknowns before recommending a solution. |
+| [`handoff`](.agents/skills/handoff/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill handoff` | Prepare an evidence-based handoff another engineer can continue. |
+| [`merge-conflicts`](.agents/skills/merge-conflicts/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill merge-conflicts` | Resolve Git conflicts while preserving both branches' intent and verifying the result. |
+| [`prototype`](.agents/skills/prototype/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill prototype` | Build a minimal executable prototype to test a technical or product hypothesis. |
+| [`receiving-code-review`](.agents/skills/receiving-code-review/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill receiving-code-review` | Assess review feedback against source, tests, and evidence. |
+| [`research`](.agents/skills/research/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill research` | Verify research against primary sources and save linked findings. |
+| [`tdd`](.agents/skills/tdd/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill tdd` | Drive a behavior change with a failing public test before implementation. |
+| [`tmux-subagent`](.agents/skills/tmux-subagent/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill tmux-subagent` | Start an interactive worker and receive its completion message in the main tmux session. |
+| [`verification-before-completion`](.agents/skills/verification-before-completion/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill verification-before-completion` | Verify completed work and report results from recorded evidence. |
+| [`writing-plans`](.agents/skills/writing-plans/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill writing-plans` | Draft implementation plans grounded in repository evidence. |
 
 ## Recommended project rule
 

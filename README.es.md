@@ -10,19 +10,19 @@ Instala una skill individual con la CLI [`skills`](https://github.com/vercel-lab
 
 | Skill | Comando | Descripción |
 | --- | --- | --- |
-| `architecture` | `npx skills add evgenyigumnov/skills100 --skill architecture` | Diseña arquitecturas de sistemas y analiza módulos, dependencias, acoplamiento y capacidad de prueba. |
-| `bugfix` | `npx skills add evgenyigumnov/skills100 --skill bugfix` | Reproduce un fallo de software a partir de los registros y aplica la corrección mínima verificada. |
-| `git-worktrees` | `npx skills add evgenyigumnov/skills100 --skill git-worktrees` | Crea worktrees y ramas Git aislados para desarrollar y experimentar de forma independiente. |
-| `grill-me` | `npx skills add evgenyigumnov/skills100 --skill grill-me` | Hace preguntas concretas para descubrir las incógnitas que pueden cambiar una decisión antes de recomendar una solución. |
-| `handoff` | `npx skills add evgenyigumnov/skills100 --skill handoff` | Prepara un traspaso basado en pruebas que otro ingeniero puede continuar. |
-| `merge-conflicts` | `npx skills add evgenyigumnov/skills100 --skill merge-conflicts` | Resuelve conflictos Git preservando la intención de ambas ramas y verifica el resultado. |
-| `prototype` | `npx skills add evgenyigumnov/skills100 --skill prototype` | Crea un prototipo ejecutable mínimo para comprobar una hipótesis técnica o de producto. |
-| `receiving-code-review` | `npx skills add evgenyigumnov/skills100 --skill receiving-code-review` | Evalúa los comentarios de revisión a partir del código fuente, las pruebas y las pruebas disponibles. |
-| `research` | `npx skills add evgenyigumnov/skills100 --skill research` | Verifica la investigación con fuentes primarias y guarda conclusiones enlazadas. |
-| `tdd` | `npx skills add evgenyigumnov/skills100 --skill tdd` | Guía un cambio de comportamiento empezando por una prueba pública que falla. |
-| `tmux-subagent` | `npx skills add evgenyigumnov/skills100 --skill tmux-subagent` | Delega una tarea acotada a un trabajador aislado. Ejecuta esta skill dentro de una sesión de tmux. |
-| `verification-before-completion` | `npx skills add evgenyigumnov/skills100 --skill verification-before-completion` | Verifica el trabajo terminado e informa de los resultados a partir de pruebas registradas. |
-| `writing-plans` | `npx skills add evgenyigumnov/skills100 --skill writing-plans` | Redacta planes de implementación basados en la evidencia del repositorio. |
+| [`architecture`](.agents/skills/architecture/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill architecture` | Diseña arquitecturas de sistemas y analiza módulos, dependencias, acoplamiento y capacidad de prueba. |
+| [`bugfix`](.agents/skills/bugfix/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill bugfix` | Reproduce un fallo de software a partir de los registros y aplica la corrección mínima verificada. |
+| [`git-worktrees`](.agents/skills/git-worktrees/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill git-worktrees` | Crea worktrees y ramas Git aislados para desarrollar y experimentar de forma independiente. |
+| [`grill-me`](.agents/skills/grill-me/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill grill-me` | Hace preguntas concretas para descubrir las incógnitas que pueden cambiar una decisión antes de recomendar una solución. |
+| [`handoff`](.agents/skills/handoff/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill handoff` | Prepara un traspaso basado en pruebas que otro ingeniero puede continuar. |
+| [`merge-conflicts`](.agents/skills/merge-conflicts/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill merge-conflicts` | Resuelve conflictos Git preservando la intención de ambas ramas y verifica el resultado. |
+| [`prototype`](.agents/skills/prototype/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill prototype` | Crea un prototipo ejecutable mínimo para comprobar una hipótesis técnica o de producto. |
+| [`receiving-code-review`](.agents/skills/receiving-code-review/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill receiving-code-review` | Evalúa los comentarios de revisión a partir del código fuente, las pruebas y las pruebas disponibles. |
+| [`research`](.agents/skills/research/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill research` | Verifica la investigación con fuentes primarias y guarda conclusiones enlazadas. |
+| [`tdd`](.agents/skills/tdd/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill tdd` | Guía un cambio de comportamiento empezando por una prueba pública que falla. |
+| [`tmux-subagent`](.agents/skills/tmux-subagent/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill tmux-subagent` | Delega una tarea acotada a un trabajador aislado. Ejecuta esta skill dentro de una sesión de tmux. |
+| [`verification-before-completion`](.agents/skills/verification-before-completion/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill verification-before-completion` | Verifica el trabajo terminado e informa de los resultados a partir de pruebas registradas. |
+| [`writing-plans`](.agents/skills/writing-plans/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill writing-plans` | Redacta planes de implementación basados en la evidencia del repositorio. |
 
 ## Requisitos
 

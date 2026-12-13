@@ -10,19 +10,19 @@ Languages: [English](README.md) | [Русский](README.ru.md) | [Español](RE
 
 | المهارة | الأمر | الوصف |
 | --- | --- | --- |
-| `architecture` | `npx skills add evgenyigumnov/skills100 --skill architecture` | يصمم بنية الأنظمة الجديدة ويحلل الوحدات والاعتماديات والترابط وقابلية الاختبار. |
-| `bugfix` | `npx skills add evgenyigumnov/skills100 --skill bugfix` | يعيد إنتاج عطل برمجي استنادًا إلى السجلات وينفّذ أصغر إصلاح تم التحقق منه. |
-| `git-worktrees` | `npx skills add evgenyigumnov/skills100 --skill git-worktrees` | ينشئ أشجار عمل وفروع Git معزولة للتطوير والتجارب المستقلة. |
-| `grill-me` | `npx skills add evgenyigumnov/skills100 --skill grill-me` | يطرح أسئلة مركّزة لاكتشاف المجهولات التي قد تؤثر في القرار قبل التوصية بحل. |
-| `handoff` | `npx skills add evgenyigumnov/skills100 --skill handoff` | يجهّز تسليمًا مدعومًا بالأدلة يستطيع مهندس آخر مواصلته. |
-| `merge-conflicts` | `npx skills add evgenyigumnov/skills100 --skill merge-conflicts` | يحل تعارضات Git مع الحفاظ على مقصدي الفرعين والتحقق من النتيجة. |
-| `prototype` | `npx skills add evgenyigumnov/skills100 --skill prototype` | ينشئ نموذجًا أوليًا صغيرًا قابلًا للتنفيذ لاختبار فرضية تقنية أو منتجية. |
-| `receiving-code-review` | `npx skills add evgenyigumnov/skills100 --skill receiving-code-review` | يقيّم ملاحظات مراجعة الشيفرة بالاستناد إلى المصدر والاختبارات والأدلة. |
-| `research` | `npx skills add evgenyigumnov/skills100 --skill research` | يتحقق من البحث عبر المصادر الأولية ويحفظ النتائج مع روابطها. |
-| `tdd` | `npx skills add evgenyigumnov/skills100 --skill tdd` | يقود تغييرًا في السلوك بدءًا باختبار عام يفشل. |
-| `tmux-subagent` | `npx skills add evgenyigumnov/skills100 --skill tmux-subagent` | يفوّض مهمة محددة النطاق إلى عامل معزول. شغّل هذه المهارة داخل جلسة tmux. |
-| `verification-before-completion` | `npx skills add evgenyigumnov/skills100 --skill verification-before-completion` | يتحقق من العمل المكتمل ويعرض النتائج استنادًا إلى الأدلة المسجّلة. |
-| `writing-plans` | `npx skills add evgenyigumnov/skills100 --skill writing-plans` | يكتب خطط تنفيذ تستند إلى أدلة المستودع. |
+| [`architecture`](.agents/skills/architecture/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill architecture` | يصمم بنية الأنظمة الجديدة ويحلل الوحدات والاعتماديات والترابط وقابلية الاختبار. |
+| [`bugfix`](.agents/skills/bugfix/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill bugfix` | يعيد إنتاج عطل برمجي استنادًا إلى السجلات وينفّذ أصغر إصلاح تم التحقق منه. |
+| [`git-worktrees`](.agents/skills/git-worktrees/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill git-worktrees` | ينشئ أشجار عمل وفروع Git معزولة للتطوير والتجارب المستقلة. |
+| [`grill-me`](.agents/skills/grill-me/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill grill-me` | يطرح أسئلة مركّزة لاكتشاف المجهولات التي قد تؤثر في القرار قبل التوصية بحل. |
+| [`handoff`](.agents/skills/handoff/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill handoff` | يجهّز تسليمًا مدعومًا بالأدلة يستطيع مهندس آخر مواصلته. |
+| [`merge-conflicts`](.agents/skills/merge-conflicts/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill merge-conflicts` | يحل تعارضات Git مع الحفاظ على مقصدي الفرعين والتحقق من النتيجة. |
+| [`prototype`](.agents/skills/prototype/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill prototype` | ينشئ نموذجًا أوليًا صغيرًا قابلًا للتنفيذ لاختبار فرضية تقنية أو منتجية. |
+| [`receiving-code-review`](.agents/skills/receiving-code-review/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill receiving-code-review` | يقيّم ملاحظات مراجعة الشيفرة بالاستناد إلى المصدر والاختبارات والأدلة. |
+| [`research`](.agents/skills/research/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill research` | يتحقق من البحث عبر المصادر الأولية ويحفظ النتائج مع روابطها. |
+| [`tdd`](.agents/skills/tdd/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill tdd` | يقود تغييرًا في السلوك بدءًا باختبار عام يفشل. |
+| [`tmux-subagent`](.agents/skills/tmux-subagent/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill tmux-subagent` | يفوّض مهمة محددة النطاق إلى عامل معزول. شغّل هذه المهارة داخل جلسة tmux. |
+| [`verification-before-completion`](.agents/skills/verification-before-completion/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill verification-before-completion` | يتحقق من العمل المكتمل ويعرض النتائج استنادًا إلى الأدلة المسجّلة. |
+| [`writing-plans`](.agents/skills/writing-plans/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill writing-plans` | يكتب خطط تنفيذ تستند إلى أدلة المستودع. |
 
 ## المتطلبات
 

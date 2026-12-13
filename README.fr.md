@@ -10,19 +10,19 @@ Installez une skill individuellement avec la CLI [`skills`](https://github.com/v
 
 | Skill | Commande | Description |
 | --- | --- | --- |
-| `architecture` | `npx skills add evgenyigumnov/skills100 --skill architecture` | Concevoir l’architecture de nouveaux systèmes et analyser modules, dépendances, couplage et testabilité. |
-| `bugfix` | `npx skills add evgenyigumnov/skills100 --skill bugfix` | Reproduire une défaillance logicielle à partir des journaux et apporter la correction minimale vérifiée. |
-| `git-worktrees` | `npx skills add evgenyigumnov/skills100 --skill git-worktrees` | Créer des worktrees et branches Git isolés pour le développement indépendant et les expérimentations. |
-| `grill-me` | `npx skills add evgenyigumnov/skills100 --skill grill-me` | Poser des questions ciblées pour découvrir les inconnues qui peuvent influer sur une décision avant de recommander une solution. |
-| `handoff` | `npx skills add evgenyigumnov/skills100 --skill handoff` | Préparer un transfert étayé par des preuves qu’un autre ingénieur peut poursuivre. |
-| `merge-conflicts` | `npx skills add evgenyigumnov/skills100 --skill merge-conflicts` | Résoudre les conflits Git en préservant l’intention des deux branches et en vérifiant le résultat. |
-| `prototype` | `npx skills add evgenyigumnov/skills100 --skill prototype` | Créer un prototype exécutable minimal pour tester une hypothèse technique ou produit. |
-| `receiving-code-review` | `npx skills add evgenyigumnov/skills100 --skill receiving-code-review` | Évaluer les commentaires de revue à partir du code source, des tests et des éléments disponibles. |
-| `research` | `npx skills add evgenyigumnov/skills100 --skill research` | Vérifier les recherches auprès de sources primaires et enregistrer les résultats avec leurs liens. |
-| `tdd` | `npx skills add evgenyigumnov/skills100 --skill tdd` | Piloter un changement de comportement en commençant par un test public en échec. |
-| `tmux-subagent` | `npx skills add evgenyigumnov/skills100 --skill tmux-subagent` | Déléguer une tâche délimitée à un intervenant isolé. Exécutez cette skill dans une session tmux. |
-| `verification-before-completion` | `npx skills add evgenyigumnov/skills100 --skill verification-before-completion` | Vérifier le travail terminé et en communiquer les résultats à partir des éléments enregistrés. |
-| `writing-plans` | `npx skills add evgenyigumnov/skills100 --skill writing-plans` | Rédiger des plans de mise en œuvre fondés sur les éléments du dépôt. |
+| [`architecture`](.agents/skills/architecture/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill architecture` | Concevoir l’architecture de nouveaux systèmes et analyser modules, dépendances, couplage et testabilité. |
+| [`bugfix`](.agents/skills/bugfix/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill bugfix` | Reproduire une défaillance logicielle à partir des journaux et apporter la correction minimale vérifiée. |
+| [`git-worktrees`](.agents/skills/git-worktrees/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill git-worktrees` | Créer des worktrees et branches Git isolés pour le développement indépendant et les expérimentations. |
+| [`grill-me`](.agents/skills/grill-me/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill grill-me` | Poser des questions ciblées pour découvrir les inconnues qui peuvent influer sur une décision avant de recommander une solution. |
+| [`handoff`](.agents/skills/handoff/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill handoff` | Préparer un transfert étayé par des preuves qu’un autre ingénieur peut poursuivre. |
+| [`merge-conflicts`](.agents/skills/merge-conflicts/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill merge-conflicts` | Résoudre les conflits Git en préservant l’intention des deux branches et en vérifiant le résultat. |
+| [`prototype`](.agents/skills/prototype/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill prototype` | Créer un prototype exécutable minimal pour tester une hypothèse technique ou produit. |
+| [`receiving-code-review`](.agents/skills/receiving-code-review/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill receiving-code-review` | Évaluer les commentaires de revue à partir du code source, des tests et des éléments disponibles. |
+| [`research`](.agents/skills/research/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill research` | Vérifier les recherches auprès de sources primaires et enregistrer les résultats avec leurs liens. |
+| [`tdd`](.agents/skills/tdd/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill tdd` | Piloter un changement de comportement en commençant par un test public en échec. |
+| [`tmux-subagent`](.agents/skills/tmux-subagent/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill tmux-subagent` | Déléguer une tâche délimitée à un intervenant isolé. Exécutez cette skill dans une session tmux. |
+| [`verification-before-completion`](.agents/skills/verification-before-completion/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill verification-before-completion` | Vérifier le travail terminé et en communiquer les résultats à partir des éléments enregistrés. |
+| [`writing-plans`](.agents/skills/writing-plans/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill writing-plans` | Rédiger des plans de mise en œuvre fondés sur les éléments du dépôt. |
 
 ## Prérequis
 
