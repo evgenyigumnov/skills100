@@ -2,6 +2,21 @@
 
 Eight short project skills live in `.agents/skills/`. Each `SKILL.md` is limited to 100 words and has fixed test cases under `tests/`.
 
+## Install a skill
+
+Install an individual skill with the [`skills` CLI](https://github.com/vercel-labs/skills):
+
+| Skill | Command | Description |
+| --- | --- | --- |
+| `bugfix` | `npx skills add evgenyigumnov/skills100 --skill bugfix` | Reproduce a software failure from logs and make the smallest verified fix. |
+| `grill-me` | `npx skills add evgenyigumnov/skills100 --skill grill-me` | Ask focused questions to uncover decision-critical unknowns before recommending a solution. |
+| `handoff` | `npx skills add evgenyigumnov/skills100 --skill handoff` | Prepare an evidence-based handoff another engineer can continue. |
+| `receiving-code-review` | `npx skills add evgenyigumnov/skills100 --skill receiving-code-review` | Assess review feedback against source, tests, and evidence. |
+| `tdd` | `npx skills add evgenyigumnov/skills100 --skill tdd` | Drive a behavior change with a failing public test before implementation. |
+| `tmux-subagent` | `npx skills add evgenyigumnov/skills100 --skill tmux-subagent` | Delegate a bounded task to an isolated worker. Run this skill from inside a tmux session. |
+| `verification-before-completion` | `npx skills add evgenyigumnov/skills100 --skill verification-before-completion` | Verify completed work and report results from recorded evidence. |
+| `writing-plans` | `npx skills add evgenyigumnov/skills100 --skill writing-plans` | Draft implementation plans grounded in repository evidence. |
+
 ## Requirements
 
 - Python 3 with its standard library; this repository has no Python packages to install.
