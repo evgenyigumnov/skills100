@@ -1,4 +1,4 @@
-# Local GPU Agent Skills 100
+# مهارات الوكلاء المحلية لـ GPU — أقل من 100 كلمة لكل مهارة
 
 Languages: [English](README.md) | [Русский](README.ru.md) | [Español](README.es.md) | [中文](README.zh.md) | [हिन्दी](README.hi.md) | [Français](README.fr.md) | **العربية**
 

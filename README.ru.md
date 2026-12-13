@@ -1,4 +1,4 @@
-# Local GPU Agent Skills 100
+# Навыки агентов для локального GPU — менее 100 слов на навык
 
 Languages: [English](README.md) | **Русский** | [Español](README.es.md) | [中文](README.zh.md) | [हिन्दी](README.hi.md) | [Français](README.fr.md) | [العربية](README.ar.md)
 

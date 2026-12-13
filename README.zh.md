@@ -1,4 +1,4 @@
-# Local GPU Agent Skills 100
+# 本地 GPU Agent Skills — 每个 Skill 少于 100 个单词
 
 Languages: [English](README.md) | [Русский](README.ru.md) | [Español](README.es.md) | **中文** | [हिन्दी](README.hi.md) | [Français](README.fr.md) | [العربية](README.ar.md)
 

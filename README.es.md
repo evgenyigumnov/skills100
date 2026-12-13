@@ -1,4 +1,4 @@
-# Local GPU Agent Skills 100
+# Skills de agente para GPU local — menos de 100 palabras por skill
 
 Languages: [English](README.md) | [Русский](README.ru.md) | **Español** | [中文](README.zh.md) | [हिन्दी](README.hi.md) | [Français](README.fr.md) | [العربية](README.ar.md)
 
