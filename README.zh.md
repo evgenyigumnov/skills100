@@ -29,6 +29,14 @@ Languages: [English](README.md) | [Русский](README.ru.md) | [Español](RE
 | [`verification-before-completion`](.agents/skills/verification-before-completion/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill verification-before-completion` | 验证已完成的工作，并依据记录的证据报告结果。 |
 | [`writing-plans`](.agents/skills/writing-plans/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill writing-plans` | 根据仓库中的证据编写实现计划。 |
 
+## 推荐的项目规则
+
+为了统一验证流程，请在仓库的 `AGENTS.md` 中添加类似规则：
+
+```md
+- Always use `verification-before-completion` before completing changes.
+```
+
 ## 环境要求
 
 - Python 3 及其标准库；仓库检查无需安装 Python 包。

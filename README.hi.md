@@ -29,6 +29,14 @@ Languages: [English](README.md) | [Русский](README.ru.md) | [Español](RE
 | [`verification-before-completion`](.agents/skills/verification-before-completion/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill verification-before-completion` | पूरे किए गए काम की पुष्टि करता है और दर्ज साक्ष्यों के आधार पर परिणाम बताता है। |
 | [`writing-plans`](.agents/skills/writing-plans/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill writing-plans` | रिपॉज़िटरी में मौजूद साक्ष्यों के आधार पर कार्यान्वयन योजनाएँ लिखता है। |
 
+## सुझाया गया प्रोजेक्ट नियम
+
+जाँच को एकसमान रखने के लिए repository के `AGENTS.md` में इस तरह का नियम जोड़ें:
+
+```md
+- Always use `verification-before-completion` before completing changes.
+```
+
 ## आवश्यकताएँ
 
 - Python 3 और इसकी standard library; repository जाँच के लिए Python packages की ज़रूरत नहीं है।

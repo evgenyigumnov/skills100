@@ -29,6 +29,14 @@ Installez une skill individuellement avec la CLI [`skills`](https://github.com/v
 | [`verification-before-completion`](.agents/skills/verification-before-completion/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill verification-before-completion` | Vérifier le travail terminé et en communiquer les résultats à partir des éléments enregistrés. |
 | [`writing-plans`](.agents/skills/writing-plans/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill writing-plans` | Rédiger des plans de mise en œuvre fondés sur les éléments du dépôt. |
 
+## Règle de projet recommandée
+
+Pour uniformiser les vérifications, ajoutez une règle de ce type au fichier `AGENTS.md` du dépôt :
+
+```md
+- Always use `verification-before-completion` before completing changes.
+```
+
 ## Prérequis
 
 - Python 3 et sa bibliothèque standard ; les vérifications du dépôt ne nécessitent aucun paquet Python.

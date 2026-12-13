@@ -29,6 +29,14 @@ Languages: [English](README.md) | [Русский](README.ru.md) | [Español](RE
 | [`verification-before-completion`](.agents/skills/verification-before-completion/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill verification-before-completion` | يتحقق من العمل المكتمل ويعرض النتائج استنادًا إلى الأدلة المسجّلة. |
 | [`writing-plans`](.agents/skills/writing-plans/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill writing-plans` | يكتب خطط تنفيذ تستند إلى أدلة المستودع. |
 
+## قاعدة موصى بها للمشروع
+
+لجعل التحقق متسقًا، أضف قاعدة مثل هذه إلى ملف `AGENTS.md` في المستودع:
+
+```md
+- Always use `verification-before-completion` before completing changes.
+```
+
 ## المتطلبات
 
 - Python 3 ومكتبته القياسية؛ لا تحتاج فحوصات المستودع إلى حزم Python.

@@ -29,6 +29,14 @@ Instala una skill individual con la CLI [`skills`](https://github.com/vercel-lab
 | [`verification-before-completion`](.agents/skills/verification-before-completion/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill verification-before-completion` | Verifica el trabajo terminado e informa de los resultados a partir de pruebas registradas. |
 | [`writing-plans`](.agents/skills/writing-plans/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill writing-plans` | Redacta planes de implementación basados en la evidencia del repositorio. |
 
+## Regla de proyecto recomendada
+
+Para que la verificación sea coherente, añade una regla como esta al `AGENTS.md` del repositorio:
+
+```md
+- Always use `verification-before-completion` before completing changes.
+```
+
 ## Requisitos
 
 - Python 3 con su biblioteca estándar; las comprobaciones del repositorio no necesitan paquetes de Python.

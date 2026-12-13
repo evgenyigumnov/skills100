@@ -29,6 +29,14 @@ Languages: [English](README.md) | **Русский** | [Español](README.es.md) 
 | [`verification-before-completion`](.agents/skills/verification-before-completion/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill verification-before-completion` | Проверить завершённую работу и сообщить результаты на основании зафиксированных данных. |
 | [`writing-plans`](.agents/skills/writing-plans/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill writing-plans` | Составить план реализации, опираясь на факты из репозитория. |
 
+## Рекомендуемое правило для проекта
+
+Чтобы проверки выполнялись единообразно, добавьте в `AGENTS.md` репозитория правило, например:
+
+```md
+- Always use `verification-before-completion` before completing changes.
+```
+
 ## Требования
 
 - Python 3 со стандартной библиотекой; для проверок репозитория не нужны Python-пакеты.
