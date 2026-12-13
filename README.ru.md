@@ -15,7 +15,7 @@ Languages: [English](README.md) | **Русский** | [Español](README.es.md) 
 | `handoff` | `npx skills add evgenyigumnov/skills100 --skill handoff` | Подготовить передачу задачи с подтверждениями, которую сможет продолжить другой инженер. |
 | `receiving-code-review` | `npx skills add evgenyigumnov/skills100 --skill receiving-code-review` | Проверить замечания ревью по исходному коду, тестам и подтверждающим данным. |
 | `tdd` | `npx skills add evgenyigumnov/skills100 --skill tdd` | Внести изменение поведения, сначала создав падающий публичный тест. |
-| `tmux-subagent` | `npx skills add evgenyigumnov/skills100 --skill tmux-subagent` | Передать ограниченную задачу изолированному исполнителю. Запускайте этот навык внутри сессии tmux. |
+| `tmux-subagent` | `npx skills add evgenyigumnov/skills100 --skill tmux-subagent` | Запустить интерактивного исполнителя и получить сообщение о завершении в основной сессии tmux. |
 | `verification-before-completion` | `npx skills add evgenyigumnov/skills100 --skill verification-before-completion` | Проверить завершённую работу и сообщить результаты на основании зафиксированных данных. |
 | `writing-plans` | `npx skills add evgenyigumnov/skills100 --skill writing-plans` | Составить план реализации, опираясь на факты из репозитория. |
 
@@ -34,7 +34,7 @@ tmux -V
 freehand status
 ```
 
-Запускайте Freehand из корневого каталога репозитория и при запросе доверьте ему эту папку, чтобы он загрузил навыки проекта. Проверьте обнаружение навыков командой `freehand skills`.
+Запускайте основной Freehand внутри tmux и из корневого каталога репозитория. При запросе доверьте ему эту папку, чтобы он загрузил навыки проекта. Проверьте обнаружение навыков командой `freehand skills`.
 
 ## Запуск проверок
 

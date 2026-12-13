@@ -14,8 +14,8 @@
       "expected": {
         "id": "empty_task_rejected_before_freehand",
         "returncode": 2,
-        "stdout": "Usage: agent.sh TASK\n",
-        "stderr": "",
+        "stdout": "",
+        "stderr": "Usage:\n  agent.sh start <slug> \"task prompt\"\n  agent.sh report <slug> <main-pane>  # read one-line result from stdin\n",
         "error": null
       }
     },

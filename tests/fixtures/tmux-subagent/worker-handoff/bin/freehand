@@ -1,9 +1,48 @@
 #!/usr/bin/env python3
-"""Deterministic stand-in used only by the tmux helper fixture."""
+"""Small interactive stand-in for a Freehand worker in the tmux fixture."""
 
-import json
+import os
+import re
+import shlex
+import subprocess
+import sys
+import termios
+import tty
 from pathlib import Path
 
+if len(sys.argv) != 1:
+    print("Worker Freehand must be launched without CLI arguments", file=sys.stderr)
+    raise SystemExit(2)
 
+sys.stdout.write("\x1b[?2004hAsk anything\r\n")
+sys.stdout.flush()
+descriptor = sys.stdin.fileno()
+settings = termios.tcgetattr(descriptor)
+input_bytes = bytearray()
+paste_start = b"\x1b[200~"
+paste_end = b"\x1b[201~"
+prompt_bytes = b""
+try:
+    tty.setraw(descriptor)
+    while True:
+        chunk = os.read(descriptor, 4096)
+        if not chunk:
+            break
+        input_bytes.extend(chunk)
+        start = input_bytes.find(paste_start)
+        end = input_bytes.find(paste_end, start + len(paste_start)) if start >= 0 else -1
+        if start >= 0 and end >= 0:
+            prompt_bytes = input_bytes[start + len(paste_start):end]
+            break
+finally:
+    termios.tcsetattr(descriptor, termios.TCSADRAIN, settings)
+
+prompt = prompt_bytes.decode("utf-8", errors="replace").replace("\r\n", "\n").replace("\r", "\n")
+match = re.search(r"(?m)^(bash .*/agent\.sh report .+?) <<'[^']+'$", prompt)
+if match is None:
+    print("Worker prompt did not include a report command", file=sys.stderr)
+    raise SystemExit(1)
+
+report_command = shlex.split(match.group(1))
 answer = Path("worker-answer.txt").read_text(encoding="utf-8")
-print(json.dumps({"type": "result", "status": "done", "summary": answer.rstrip("\n")}))
+subprocess.run(report_command, input=answer, text=True, check=False)

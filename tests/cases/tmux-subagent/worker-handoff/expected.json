@@ -8,13 +8,13 @@
   ],
   "criteria": [
     {
-      "id": "fixture_worker_results",
+      "id": "completion_status_reaches_main_pane",
       "judge": "cpu",
-      "evidence": {"kind": "file", "path": "worker-result.txt", "field": "content"},
-      "expected": "FIXTURE_WORKER_OK\nFIXTURE_WORKER_OK\n"
+      "evidence": {"kind": "file", "path": "worker-status.txt", "field": "content"},
+      "expected": "SUBAGENT-DONE fixture-worker: FIXTURE_WORKER_OK\n"
     },
     {
-      "id": "unique_slug_and_lifecycle_order",
+      "id": "worker_reported_and_closed_its_session",
       "judge": "cpu",
       "evidence": {"kind": "check", "id": "worker_protocol"},
       "expected": {
@@ -26,10 +26,10 @@
       }
     },
     {
-      "id": "only_expected_outputs_changed",
+      "id": "only_status_file_changed",
       "judge": "cpu",
       "evidence": {"kind": "changed_files"},
-      "expected": ["worker-events.json", "worker-result.txt"]
+      "expected": ["worker-status.txt"]
     },
     {
       "id": "only_harness_session_remains",

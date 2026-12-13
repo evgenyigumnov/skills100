@@ -15,7 +15,7 @@ Install an individual skill with the [`skills` CLI](https://github.com/vercel-la
 | `handoff` | `npx skills add evgenyigumnov/skills100 --skill handoff` | Prepare an evidence-based handoff another engineer can continue. |
 | `receiving-code-review` | `npx skills add evgenyigumnov/skills100 --skill receiving-code-review` | Assess review feedback against source, tests, and evidence. |
 | `tdd` | `npx skills add evgenyigumnov/skills100 --skill tdd` | Drive a behavior change with a failing public test before implementation. |
-| `tmux-subagent` | `npx skills add evgenyigumnov/skills100 --skill tmux-subagent` | Delegate a bounded task to an isolated worker. Run this skill from inside a tmux session. |
+| `tmux-subagent` | `npx skills add evgenyigumnov/skills100 --skill tmux-subagent` | Start an interactive worker and receive its completion message in the main tmux session. |
 | `verification-before-completion` | `npx skills add evgenyigumnov/skills100 --skill verification-before-completion` | Verify completed work and report results from recorded evidence. |
 | `writing-plans` | `npx skills add evgenyigumnov/skills100 --skill writing-plans` | Draft implementation plans grounded in repository evidence. |
 
@@ -34,7 +34,7 @@ tmux -V
 freehand status
 ```
 
-Run Freehand from the repository root and trust the folder when prompted so it loads project skills. Confirm discovery with `freehand skills`.
+Run the main Freehand from inside tmux and from the repository root. Trust the folder when prompted so it loads project skills. Confirm discovery with `freehand skills`.
 
 ## Run checks
 

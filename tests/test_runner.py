@@ -180,6 +180,8 @@ class IsolatedTmuxTests(unittest.TestCase):
                 start_commands.append(command)
                 self.assertIn("-S", command)
                 socket_arg = Path(command[command.index("-S") + 1])
+                if "display-message" in command:
+                    return {"returncode": 0, "stdout": "%0\n", "stderr": "", "error": None}
                 server_socket = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
                 server_socket.bind(str(socket_arg))
                 return {"returncode": 0, "stdout": "", "stderr": "", "error": None}
@@ -191,13 +193,18 @@ class IsolatedTmuxTests(unittest.TestCase):
                 self.assertIsNotNone(socket_path)
                 self.assertEqual(Path(state["socket"]), socket_path)
                 self.assertEqual(Path(start_commands[0][start_commands[0].index("-S") + 1]), socket_path)
+                self.assertEqual(env["TMUX_PANE"], "%0")
 
                 def list_sessions(command: list[str], cwd: Path, **kwargs: object) -> dict[str, object]:
                     self.assertEqual(Path(command[command.index("-S") + 1]), socket_path)
-                    self.assertIn("list-sessions", command)
+                    if "list-sessions" in command:
+                        stdout = "skills100-harness\nworker-red\n"
+                    else:
+                        self.assertIn("capture-pane", command)
+                        stdout = "captured main pane\n"
                     return {
                         "returncode": 0,
-                        "stdout": "skills100-harness\nworker-red\n",
+                        "stdout": stdout,
                         "stderr": "",
                         "error": None,
                     }
@@ -205,6 +212,7 @@ class IsolatedTmuxTests(unittest.TestCase):
                 with patch.object(test_skills, "_run_command", side_effect=list_sessions):
                     test_skills._capture_tmux(socket_path, state, temp_dir, env)
                 self.assertEqual(state["sessions"], ["skills100-harness", "worker-red"])
+                self.assertEqual(state["main_pane_output"], "captured main pane\n")
             finally:
                 if server_socket is not None:
                     server_socket.close()

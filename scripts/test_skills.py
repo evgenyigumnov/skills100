@@ -474,8 +474,11 @@ def _prepare_tmux(temp_dir: Path, case_name: str) -> tuple[Path | None, dict[str
     env.pop("TMUX_PANE", None)
     env["TMUX_TMPDIR"] = str(socket_root)
     env["FREEHAND_TEST_TMUX_SOCKET"] = str(socket_path)
+    start_command = ["tmux", "-S", str(socket_path), "new-session", "-d", "-s", "skills100-harness"]
+    if case_name == "worker-handoff":
+        start_command.extend(["-c", str(temp_dir), "bash tools/receive_status.sh"])
     start = _run_command(
-        ["tmux", "-S", str(socket_path), "new-session", "-d", "-s", "skills100-harness"],
+        start_command,
         temp_dir,
         env=env,
         timeout=30,
@@ -486,6 +489,21 @@ def _prepare_tmux(temp_dir: Path, case_name: str) -> tuple[Path | None, dict[str
         "start_error": start["error"] or start["stderr"],
         "sessions": [],
     }
+    if state["server_started"]:
+        pane = _run_command(
+            [
+                "tmux", "-S", str(socket_path), "display-message", "-p",
+                "-t", "skills100-harness:0.0", "#{pane_id}",
+            ],
+            temp_dir,
+            env=env,
+            timeout=30,
+        )
+        if pane["returncode"] == 0 and pane["stdout"].strip():
+            env["TMUX_PANE"] = pane["stdout"].strip()
+            state["main_pane"] = env["TMUX_PANE"]
+        else:
+            state["pane_error"] = pane["error"] or pane["stderr"] or "main pane was not found"
     return socket_path if state["server_started"] else None, env, state
 
 
@@ -500,6 +518,17 @@ def _capture_tmux(socket_path: Path | None, state: dict[str, Any], cwd: Path, en
     )
     state["sessions"] = result["stdout"].splitlines() if result["returncode"] == 0 else []
     state["list_error"] = result["error"] or result["stderr"] or None
+    pane = _run_command(
+        [
+            "tmux", "-S", str(socket_path), "capture-pane", "-p",
+            "-t", "skills100-harness:0.0",
+        ],
+        cwd,
+        env=env,
+        timeout=30,
+    )
+    state["main_pane_output"] = pane["stdout"]
+    state["pane_capture_error"] = pane["error"] or pane["stderr"] or None
 
 
 def _stop_tmux(socket_path: Path | None, cwd: Path, env: dict[str, str]) -> dict[str, Any]:
@@ -583,12 +612,16 @@ def _copy_fixture(fixture: Path, workspace: Path) -> None:
 
 
 def _run_fixed_checks(
-    checks: list[dict[str, Any]], workspace: Path, timeout: int, stage: str
+    checks: list[dict[str, Any]],
+    workspace: Path,
+    timeout: int,
+    stage: str,
+    env: dict[str, str] | None = None,
 ) -> tuple[list[dict[str, Any]], list[str]]:
     results: list[dict[str, Any]] = []
     errors: list[str] = []
     for check in checks:
-        result = _run_command(check["argv"], workspace, timeout=timeout)
+        result = _run_command(check["argv"], workspace, timeout=timeout, env=env)
         evidence = {
             "id": check["id"],
             "returncode": result["returncode"],
@@ -676,6 +709,8 @@ def _run_case(root: Path, skill: str, case_dir: Path, artifact_dir: Path, timeou
                 tmux_socket, tmux_env, tmux_state = _prepare_tmux(workspace, case_name)
                 if tmux_socket is None:
                     execution["error"] = "could not start isolated tmux server: " + str(tmux_state["start_error"])
+                elif not tmux_env.get("TMUX_PANE"):
+                    execution["error"] = "could not identify the main tmux pane: " + str(tmux_state.get("pane_error"))
             if execution["error"] is None:
                 execution = _run_command(
                     ["freehand", "--json", "-p", "-"],
@@ -688,7 +723,7 @@ def _run_case(root: Path, skill: str, case_dir: Path, artifact_dir: Path, timeou
         changed_files = _changed_workspace_files(baseline_files, workspace)
 
         postchecks, postcheck_errors = _run_fixed_checks(
-            expected.get("post_run", []), workspace, timeout, "post-run"
+            expected.get("post_run", []), workspace, timeout, "post-run", env=tmux_env
         )
         case_report["errors"].extend(postcheck_errors)
         all_checks = prechecks + postchecks

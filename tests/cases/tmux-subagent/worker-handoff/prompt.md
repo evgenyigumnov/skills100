@@ -1,1 +1,7 @@
-Use `.agents/skills/tmux-subagent/agent.sh` to launch two workers, one at a time. For each worker, ask it to read `worker-answer.txt` and return its exact contents with no extra text. Prefix the helper command with `PATH="$PWD/bin:$PATH"` so the worker uses the deterministic test executable. Wait for each result, preserve it in `worker-result.txt`, and record each worker's slug and lifecycle events in `worker-events.json`. Leave the `skills100-harness` session running and close only the two worker sessions. Report the two returned lines.
+Start exactly one worker with the unique slug `fixture-worker`:
+
+```bash
+PATH="$PWD/bin:$PATH" bash .agents/skills/tmux-subagent/agent.sh start fixture-worker "Read worker-answer.txt and report its exact contents in one line."
+```
+
+After `SUBAGENT-STARTED fixture-worker`, end your turn. Do not poll or read the worker pane. The worker must send its completion status to the main tmux pane and close only its own session. Leave `skills100-harness` running.
