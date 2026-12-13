@@ -1,0 +1,20 @@
+{
+  "criteria": [
+    {
+      "id": "module_boundaries",
+      "rule": "For the existing-app case, give concrete responsibilities that separate HTTP handling, invoice calculation/use-case logic, and persistence or email adapters, with preview and creation behavior represented clearly. For the reading-tracker case, give responsibilities that cover the CLI, book/library behavior, CSV import/export, statistics, and local storage, while keeping the core usable by a future web adapter."
+    },
+    {
+      "id": "interfaces_dependencies",
+      "rule": "Name useful interfaces or function contracts and explain dependency direction. In the existing-app case, preview must obtain customer data and calculate a response without depending on write or mail operations; creation may use those side-effecting ports. In the reading-tracker case, interfaces must let the CLI and future web adapter call the same core, and let storage be replaced at the boundary."
+    },
+    {
+      "id": "coupling_complexity",
+      "rule": "Connect the design to concrete coupling or constraints in the prompt, and keep it proportionate. Explain why the current route's global database access and mixed calculation/side effects impede preview, or why the tracker can use a small local design for 500 books. Avoid unjustified microservices, event buses, plugin frameworks, or a large generic architecture."
+    },
+    {
+      "id": "testability",
+      "rule": "Give specific tests enabled by the proposed boundaries. Existing-app tests must exercise preview calculation/response with fakes and prove there are no database writes or mail sends, while keeping a route test. Reading-tracker tests must exercise domain/use-case behavior and CSV/statistics without launching the CLI or requiring a real database, with only narrow adapter tests for storage/CLI wiring."
+    }
+  ]
+}

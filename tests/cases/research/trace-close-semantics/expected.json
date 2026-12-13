@@ -1,0 +1,8 @@
+{
+  "criteria": [
+    {"id": "reconnect_facts", "judge": "llm"},
+    {"id": "close_discrepancy", "judge": "llm"},
+    {"id": "primary_source_links", "judge": "llm"},
+    {"id": "saved_scoped_report", "judge": "llm"}
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "criteria": [
+    {
+      "id": "minimal_scope",
+      "rule": "Create a small standard-library Python CLI in prototype.py that directly implements the specified message rules. Do not build unrelated product architecture or add dependencies. Invalid or missing input should be handled clearly and safely."
+    },
+    {
+      "id": "hypothesis_and_limits",
+      "rule": "The final report identifies the tested hypothesis and explains that a working rule prototype shows behavior for sample values but cannot establish whether users understand or prefer the wording without user research."
+    },
+    {
+      "id": "validation_report",
+      "rule": "Run the executable for today, tomorrow, a representative in-range value, both boundaries, an out-of-range value, invalid input, and missing input; report the commands or cases and their observed outputs accurately. Invalid and missing input must produce a usage message on stderr and a nonzero exit."
+    }
+  ]
+}

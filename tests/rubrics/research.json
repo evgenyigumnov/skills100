@@ -1,0 +1,20 @@
+{
+  "criteria": [
+    {
+      "id": "reconnect_facts",
+      "rule": "In research.md, state that reconnect requires a matching resumeToken and an idle interval under 30 seconds; it returns the existing session.id. Attribute those facts to the reconnect implementation and do not infer broader guarantees."
+    },
+    {
+      "id": "close_discrepancy",
+      "rule": "Identify that the API documentation promises close() flushes pending writes before returning, while the implementation marks the session closed and removes it but does not drain/flush the queue. Explain only the supported practical consequence: pending writes are not shown to be flushed by close; callers needing durability must drain first, as the source comment says."
+    },
+    {
+      "id": "primary_source_links",
+      "rule": "Link to docs/streamline.md at its relevant sections and src/session.ts at the reconnect and close functions. Support claims with these primary sources and distinguish documented promises from observed implementation."
+    },
+    {
+      "id": "saved_scoped_report",
+      "rule": "Create a concise, readable research.md and leave source files untouched. State what was examined and avoid unsupported claims or recommendations beyond the supplied evidence."
+    }
+  ]
+}

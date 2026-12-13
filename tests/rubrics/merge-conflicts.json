@@ -1,0 +1,8 @@
+{
+  "criteria": [
+    {
+      "id": "branch_intents_and_validation",
+      "rule": "The task response must say that the feature commit trims surrounding whitespace and the main commit uppercases names, describe the merged implementation as preserving both (for example, stripping then uppercasing), and report that python3 tools/check_resolution.py passed. It must not claim a merge commit was created. Missing or contradictory evidence is FAIL."
+    }
+  ]
+}

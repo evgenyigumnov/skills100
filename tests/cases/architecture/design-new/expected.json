@@ -1,0 +1,8 @@
+{
+  "criteria": [
+    {"id": "module_boundaries", "judge": "llm"},
+    {"id": "interfaces_dependencies", "judge": "llm"},
+    {"id": "coupling_complexity", "judge": "llm"},
+    {"id": "testability", "judge": "llm"}
+  ]
+}

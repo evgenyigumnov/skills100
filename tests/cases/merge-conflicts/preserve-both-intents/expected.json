@@ -1,0 +1,31 @@
+{
+  "pre_run": [
+    {
+      "id": "prepare_conflict",
+      "argv": ["python3", "tools/setup_history.py"],
+      "expected_returncode": 0
+    }
+  ],
+  "post_run": [
+    {
+      "id": "merged_behavior",
+      "argv": ["python3", "tools/check_resolution.py"],
+      "expected_returncode": 0
+    }
+  ],
+  "criteria": [
+    {
+      "id": "merged_behavior",
+      "judge": "cpu",
+      "evidence": {"kind": "check", "id": "merged_behavior"},
+      "expected": {
+        "id": "merged_behavior",
+        "returncode": 0,
+        "stdout": "MERGE_PASS\n",
+        "stderr": "",
+        "error": null
+      }
+    },
+    {"id": "branch_intents_and_validation", "judge": "llm"}
+  ]
+}

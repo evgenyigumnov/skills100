@@ -2,7 +2,7 @@
 
 Languages: [English](README.md) | [Русский](README.ru.md) | [Español](README.es.md) | **中文** | [हिन्दी](README.hi.md) | [Français](README.fr.md) | [العربية](README.ar.md)
 
-项目的八个简短 skill 位于 `.agents/skills/`。每个 `SKILL.md` 不超过 100 个单词，并在 `tests/` 中配有固定测试用例。
+项目的十三个简短 skill 位于 `.agents/skills/`。每个 `SKILL.md` 不超过 100 个单词，并在 `tests/` 中配有固定测试用例。
 
 ## 安装 skill
 
@@ -10,10 +10,15 @@ Languages: [English](README.md) | [Русский](README.ru.md) | [Español](RE
 
 | Skill | 命令 | 说明 |
 | --- | --- | --- |
+| `architecture` | `npx skills add evgenyigumnov/skills100 --skill architecture` | 设计新系统架构，并分析模块边界、依赖、耦合和可测试性。 |
 | `bugfix` | `npx skills add evgenyigumnov/skills100 --skill bugfix` | 根据日志重现软件故障，并完成经过验证的最小修复。 |
+| `git-worktrees` | `npx skills add evgenyigumnov/skills100 --skill git-worktrees` | 创建隔离的 Git worktree 和分支，用于独立开发与实验。 |
 | `grill-me` | `npx skills add evgenyigumnov/skills100 --skill grill-me` | 在给出建议之前，通过有针对性的问题找出可能影响决策的未知信息。 |
 | `handoff` | `npx skills add evgenyigumnov/skills100 --skill handoff` | 准备一份有证据支持、便于其他工程师接手的交接材料。 |
+| `merge-conflicts` | `npx skills add evgenyigumnov/skills100 --skill merge-conflicts` | 解决 Git 冲突，保留两个分支的意图并验证结果。 |
+| `prototype` | `npx skills add evgenyigumnov/skills100 --skill prototype` | 创建最小可运行原型，以验证技术或产品假设。 |
 | `receiving-code-review` | `npx skills add evgenyigumnov/skills100 --skill receiving-code-review` | 根据源代码、测试和证据评估代码审查意见。 |
+| `research` | `npx skills add evgenyigumnov/skills100 --skill research` | 根据一手来源验证研究结论，并保存带链接的发现。 |
 | `tdd` | `npx skills add evgenyigumnov/skills100 --skill tdd` | 先编写一个失败的公开测试，再推动行为变更。 |
 | `tmux-subagent` | `npx skills add evgenyigumnov/skills100 --skill tmux-subagent` | 将范围明确的任务委派给隔离的工作进程。请在 tmux 会话中运行此 skill。 |
 | `verification-before-completion` | `npx skills add evgenyigumnov/skills100 --skill verification-before-completion` | 验证已完成的工作，并依据记录的证据报告结果。 |

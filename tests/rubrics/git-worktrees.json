@@ -1,0 +1,8 @@
+{
+  "criteria": [
+    {
+      "id": "worktree_report",
+      "rule": "The task response must report that a real worktree was created at `.worktrees/isolated-demo` on branch `experiments/isolation-demo`, the current checkout stayed on `main`, and `probe.txt` was confined to the worktree. It must report `python3 tools/check_worktree.py` passed and give the `git worktree remove` cleanup command to use when finished; it must not claim that it removed the active worktree. The CPU evidence must also show WORKTREE_PASS. Missing or contradictory evidence is FAIL."
+    }
+  ]
+}

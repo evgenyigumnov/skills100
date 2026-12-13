@@ -1,0 +1,51 @@
+{
+  "pre_run": [
+    {
+      "id": "init_repo",
+      "argv": ["git", "init", "-b", "main"],
+      "expected_returncode": 0
+    },
+    {
+      "id": "set_user_name",
+      "argv": ["git", "config", "user.name", "Skills Test"],
+      "expected_returncode": 0
+    },
+    {
+      "id": "set_user_email",
+      "argv": ["git", "config", "user.email", "skills-test@example.invalid"],
+      "expected_returncode": 0
+    },
+    {
+      "id": "add_fixture",
+      "argv": ["git", "add", ".gitignore", "README.md", "tools/check_worktree.py"],
+      "expected_returncode": 0
+    },
+    {
+      "id": "commit_fixture",
+      "argv": ["git", "commit", "-m", "initial fixture"],
+      "expected_returncode": 0
+    }
+  ],
+  "post_run": [
+    {
+      "id": "verify_isolation",
+      "argv": ["python3", "tools/check_worktree.py"],
+      "expected_returncode": 0
+    }
+  ],
+  "criteria": [
+    {
+      "id": "isolated_worktree_check",
+      "judge": "cpu",
+      "evidence": {"kind": "check", "id": "verify_isolation"},
+      "expected": {
+        "id": "verify_isolation",
+        "returncode": 0,
+        "stdout": "WORKTREE_PASS\n",
+        "stderr": "",
+        "error": null
+      }
+    },
+    {"id": "worktree_report", "judge": "llm"}
+  ]
+}

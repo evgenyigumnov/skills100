@@ -2,7 +2,7 @@
 
 Languages: **English** | [Русский](README.ru.md) | [Español](README.es.md) | [中文](README.zh.md) | [हिन्दी](README.hi.md) | [Français](README.fr.md) | [العربية](README.ar.md)
 
-Eight short project skills live in `.agents/skills/`. Each `SKILL.md` is limited to 100 words and has fixed test cases under `tests/`.
+Thirteen short project skills live in `.agents/skills/`. Each `SKILL.md` is limited to 100 words and has fixed test cases under `tests/`.
 
 ## Install a skill
 
@@ -10,14 +10,27 @@ Install an individual skill with the [`skills` CLI](https://github.com/vercel-la
 
 | Skill | Command | Description |
 | --- | --- | --- |
+| `architecture` | `npx skills add evgenyigumnov/skills100 --skill architecture` | Design new system architecture and analyze module boundaries, dependencies, coupling, and testability. |
 | `bugfix` | `npx skills add evgenyigumnov/skills100 --skill bugfix` | Reproduce a software failure from logs and make the smallest verified fix. |
+| `git-worktrees` | `npx skills add evgenyigumnov/skills100 --skill git-worktrees` | Create isolated Git worktrees and branches for independent development and experiments. |
 | `grill-me` | `npx skills add evgenyigumnov/skills100 --skill grill-me` | Ask focused questions to uncover decision-critical unknowns before recommending a solution. |
 | `handoff` | `npx skills add evgenyigumnov/skills100 --skill handoff` | Prepare an evidence-based handoff another engineer can continue. |
+| `merge-conflicts` | `npx skills add evgenyigumnov/skills100 --skill merge-conflicts` | Resolve Git conflicts while preserving both branches' intent and verifying the result. |
+| `prototype` | `npx skills add evgenyigumnov/skills100 --skill prototype` | Build a minimal executable prototype to test a technical or product hypothesis. |
 | `receiving-code-review` | `npx skills add evgenyigumnov/skills100 --skill receiving-code-review` | Assess review feedback against source, tests, and evidence. |
+| `research` | `npx skills add evgenyigumnov/skills100 --skill research` | Verify research against primary sources and save linked findings. |
 | `tdd` | `npx skills add evgenyigumnov/skills100 --skill tdd` | Drive a behavior change with a failing public test before implementation. |
 | `tmux-subagent` | `npx skills add evgenyigumnov/skills100 --skill tmux-subagent` | Start an interactive worker and receive its completion message in the main tmux session. |
 | `verification-before-completion` | `npx skills add evgenyigumnov/skills100 --skill verification-before-completion` | Verify completed work and report results from recorded evidence. |
 | `writing-plans` | `npx skills add evgenyigumnov/skills100 --skill writing-plans` | Draft implementation plans grounded in repository evidence. |
+
+## Recommended project rule
+
+To make verification consistent, add a rule like this to the repository's `AGENTS.md`:
+
+```md
+- Always use `verification-before-completion` before completing changes.
+```
 
 ## Requirements
 

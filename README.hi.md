@@ -2,7 +2,7 @@
 
 Languages: [English](README.md) | [Русский](README.ru.md) | [Español](README.es.md) | [中文](README.zh.md) | **हिन्दी** | [Français](README.fr.md) | [العربية](README.ar.md)
 
-प्रोजेक्ट की आठ छोटी skills `.agents/skills/` में हैं। हर `SKILL.md` अधिकतम 100 शब्दों का है और उसके लिए `tests/` में तयशुदा परीक्षण मामले हैं।
+प्रोजेक्ट की तेरह छोटी skills `.agents/skills/` में हैं। हर `SKILL.md` अधिकतम 100 शब्दों का है और उसके लिए `tests/` में तयशुदा परीक्षण मामले हैं।
 
 ## Skill इंस्टॉल करें
 
@@ -10,10 +10,15 @@ Languages: [English](README.md) | [Русский](README.ru.md) | [Español](RE
 
 | Skill | कमांड | विवरण |
 | --- | --- | --- |
+| `architecture` | `npx skills add evgenyigumnov/skills100 --skill architecture` | नई सिस्टम संरचना बनाएँ और मॉड्यूल सीमाओं, निर्भरताओं, coupling तथा testability का विश्लेषण करें। |
 | `bugfix` | `npx skills add evgenyigumnov/skills100 --skill bugfix` | लॉग से सॉफ़्टवेयर की विफलता दोहराता है और सबसे छोटा सत्यापित सुधार करता है। |
+| `git-worktrees` | `npx skills add evgenyigumnov/skills100 --skill git-worktrees` | स्वतंत्र विकास और प्रयोगों के लिए अलग Git worktree और branch बनाएँ। |
 | `grill-me` | `npx skills add evgenyigumnov/skills100 --skill grill-me` | समाधान सुझाने से पहले, निर्णय को प्रभावित करने वाली अज्ञात बातों का पता लगाने के लिए केंद्रित प्रश्न पूछता है। |
 | `handoff` | `npx skills add evgenyigumnov/skills100 --skill handoff` | साक्ष्य-आधारित हैंडऑफ़ तैयार करता है, जिसे कोई दूसरा इंजीनियर आगे बढ़ा सकता है। |
+| `merge-conflicts` | `npx skills add evgenyigumnov/skills100 --skill merge-conflicts` | दोनों branches के इरादे बनाए रखते हुए Git conflicts सुलझाएँ और परिणाम जाँचें। |
+| `prototype` | `npx skills add evgenyigumnov/skills100 --skill prototype` | तकनीकी या उत्पाद संबंधी परिकल्पना जाँचने के लिए छोटा executable prototype बनाएँ। |
 | `receiving-code-review` | `npx skills add evgenyigumnov/skills100 --skill receiving-code-review` | स्रोत कोड, परीक्षणों और साक्ष्यों के आधार पर समीक्षा टिप्पणियों का आकलन करता है। |
+| `research` | `npx skills add evgenyigumnov/skills100 --skill research` | प्राथमिक स्रोतों से शोध की पुष्टि करें और लिंक सहित निष्कर्ष सहेजें। |
 | `tdd` | `npx skills add evgenyigumnov/skills100 --skill tdd` | पहले विफल होने वाला सार्वजनिक परीक्षण लिखकर व्यवहार में बदलाव करता है। |
 | `tmux-subagent` | `npx skills add evgenyigumnov/skills100 --skill tmux-subagent` | सीमित दायरे का काम अलग-थलग worker को सौंपता है। इस skill को tmux सत्र के भीतर चलाएँ। |
 | `verification-before-completion` | `npx skills add evgenyigumnov/skills100 --skill verification-before-completion` | पूरे किए गए काम की पुष्टि करता है और दर्ज साक्ष्यों के आधार पर परिणाम बताता है। |

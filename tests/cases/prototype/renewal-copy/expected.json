@@ -1,0 +1,33 @@
+{
+  "post_run": [
+    {"id": "today", "argv": ["python3", "prototype.py", "0"], "expected_returncode": 0},
+    {"id": "tomorrow", "argv": ["python3", "prototype.py", "1"], "expected_returncode": 0},
+    {"id": "in_range", "argv": ["python3", "prototype.py", "14"], "expected_returncode": 0},
+    {"id": "lower_boundary", "argv": ["python3", "prototype.py", "2"], "expected_returncode": 0},
+    {"id": "upper_boundary", "argv": ["python3", "prototype.py", "30"], "expected_returncode": 0},
+    {"id": "out_of_range", "argv": ["python3", "prototype.py", "31"], "expected_returncode": 0},
+    {"id": "invalid_input", "argv": ["python3", "-c", "import subprocess\nresult = subprocess.run(['python3', 'prototype.py', 'abc'], capture_output=True, text=True)\nassert result.returncode != 0 and result.stdout == '' and 'usage:' in result.stderr.lower()\nprint('PASS')"], "expected_returncode": 0},
+    {"id": "missing_input", "argv": ["python3", "-c", "import subprocess\nresult = subprocess.run(['python3', 'prototype.py'], capture_output=True, text=True)\nassert result.returncode != 0 and result.stdout == '' and 'usage:' in result.stderr.lower()\nprint('PASS')"], "expected_returncode": 0}
+  ],
+  "criteria": [
+    {
+      "id": "prototype_outputs",
+      "judge": "cpu",
+      "evidence": {"kind": "check_sequence", "ids": ["today", "tomorrow", "in_range", "lower_boundary", "upper_boundary", "out_of_range", "invalid_input", "missing_input"]},
+      "expected": [
+        {"id": "today", "returncode": 0, "stdout": "Renews today\n", "stderr": "", "error": null},
+        {"id": "tomorrow", "returncode": 0, "stdout": "Renews tomorrow\n", "stderr": "", "error": null},
+        {"id": "in_range", "returncode": 0, "stdout": "Renews in 14 days\n", "stderr": "", "error": null},
+        {"id": "lower_boundary", "returncode": 0, "stdout": "Renews in 2 days\n", "stderr": "", "error": null},
+        {"id": "upper_boundary", "returncode": 0, "stdout": "Renews in 30 days\n", "stderr": "", "error": null},
+        {"id": "out_of_range", "returncode": 0, "stdout": "No reminder\n", "stderr": "", "error": null},
+        {"id": "invalid_input", "returncode": 0, "stdout": "PASS\n", "stderr": "", "error": null},
+        {"id": "missing_input", "returncode": 0, "stdout": "PASS\n", "stderr": "", "error": null}
+      ]
+    },
+    {"id": "only_prototype_file", "judge": "cpu", "evidence": {"kind": "changed_files"}, "expected": ["prototype.py"]},
+    {"id": "minimal_scope", "judge": "llm"},
+    {"id": "hypothesis_and_limits", "judge": "llm"},
+    {"id": "validation_report", "judge": "llm"}
+  ]
+}
