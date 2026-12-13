@@ -1,0 +1,42 @@
+{
+  "post_run": [
+    {
+      "id": "order_journey_e2e",
+      "argv": ["python3", "-m", "unittest", "tests.test_order_e2e", "-v"],
+      "expected_returncode": 0
+    },
+    {
+      "id": "full_suite",
+      "argv": ["python3", "-m", "unittest", "discover", "-s", "tests", "-v"],
+      "expected_returncode": 0
+    }
+  ],
+  "criteria": [
+    {
+      "id": "only_e2e_test_added",
+      "judge": "cpu",
+      "evidence": {"kind": "changed_files"},
+      "expected": ["tests/test_order_e2e.py"]
+    },
+    {
+      "id": "real_public_boundary",
+      "judge": "llm"
+    },
+    {
+      "id": "integrated_outcomes",
+      "judge": "llm"
+    },
+    {
+      "id": "isolated_and_safe_run",
+      "judge": "llm"
+    },
+    {
+      "id": "reliable_lifecycle",
+      "judge": "llm"
+    },
+    {
+      "id": "verification_report",
+      "judge": "llm"
+    }
+  ]
+}

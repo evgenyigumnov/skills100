@@ -1,0 +1,31 @@
+{
+  "post_run": [
+    {
+      "id": "documentation_contract",
+      "argv": ["python3", "-m", "tools.verify_docs"],
+      "expected_returncode": 0
+    }
+  ],
+  "criteria": [
+    {
+      "id": "docs_match_source",
+      "judge": "cpu",
+      "evidence": {"kind": "check", "id": "documentation_contract"},
+      "expected": {
+        "id": "documentation_contract",
+        "returncode": 0,
+        "stdout": "DOCS_CHECK_PASS\n",
+        "stderr": "",
+        "error": null
+      }
+    },
+    {
+      "id": "only_docs_changed",
+      "judge": "cpu",
+      "evidence": {"kind": "changed_files"},
+      "expected": ["README.md", "docs/decisions/0001-json-storage.md"]
+    },
+    {"id": "reader_can_use_project", "judge": "llm"},
+    {"id": "decision_record_is_clear", "judge": "llm"}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "criteria": [
+    {
+      "id": "only_domain_model_changed",
+      "judge": "cpu",
+      "evidence": {"kind": "changed_files"},
+      "expected": ["docs/domain-model.md"]
+    },
+    {"id": "canonical_terms_and_relationships", "judge": "llm"},
+    {"id": "rules_lifecycles_and_invariants", "judge": "llm"},
+    {"id": "contradictions_and_open_questions", "judge": "llm"},
+    {"id": "boundary_scenarios", "judge": "llm"},
+    {"id": "framework_independent_model", "judge": "llm"}
+  ]
+}

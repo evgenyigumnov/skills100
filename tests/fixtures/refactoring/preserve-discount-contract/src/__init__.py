@@ -1,0 +1,1 @@
+"""Example pricing source."""

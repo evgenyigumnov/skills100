@@ -1,0 +1,12 @@
+{
+  "criteria": [
+    {
+      "id": "reader_can_use_project",
+      "rule": "The README provides concise, accurate install/setup instructions, supported command examples, configuration location, and public API guidance grounded in the fixture source. It is usable by a new contributor and does not invent functionality."
+    },
+    {
+      "id": "decision_record_is_clear",
+      "rule": "The ADR explains why local JSON storage fits the single-user, small-catalog use case, names plausible alternatives and trade-offs, and states consequences. It does not misrepresent source constraints or present a proposal as an accepted decision."
+    }
+  ]
+}

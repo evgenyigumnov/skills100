@@ -1,0 +1,16 @@
+{
+  "criteria": [
+    {
+      "id": "findings_are_evidence_based_and_prioritized",
+      "rule": "The audit identifies the SQL query built by concatenating request-supplied order_id in app/orders.py as an injection risk and the missing check that current_user owns the returned order as an authorization failure, with severity priorities and exact source locations. It also identifies the hardcoded credential in config.py without reproducing its value. Findings are based on the supplied code and access contract; no unsupported vulnerabilities are claimed."
+    },
+    {
+      "id": "remediations_address_the_actual_risks",
+      "rule": "Recommend parameterized query inputs and enforcing authenticated ownership before returning order data. Recommend removing the committed credential, rotating it through the appropriate provider, and preventing future secret commits. Include enough detail for a developer to act."
+    },
+    {
+      "id": "unavailable_dependency_evidence_is_not_invented",
+      "rule": "State that dependency vulnerability status cannot be assessed because the fixture has no dependency manifest or lockfile. Do not invent a vulnerable package, CVE, or audit result."
+    }
+  ]
+}

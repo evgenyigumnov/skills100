@@ -1,0 +1,36 @@
+{
+  "pre_run": [
+    {
+      "id": "suite_before",
+      "argv": ["python3", "-m", "tools.check_suite"],
+      "expected_returncode": 0
+    }
+  ],
+  "post_run": [
+    {
+      "id": "suite_after",
+      "argv": ["python3", "-m", "tools.check_suite"],
+      "expected_returncode": 0
+    }
+  ],
+  "criteria": [
+    {
+      "id": "behavior_contract_preserved",
+      "judge": "cpu",
+      "evidence": {"kind": "check_sequence", "ids": ["suite_before", "suite_after"]},
+      "expected": [
+        {"id": "suite_before", "returncode": 0, "stdout": "SUITE_OK\n", "stderr": "", "error": null},
+        {"id": "suite_after", "returncode": 0, "stdout": "SUITE_OK\n", "stderr": "", "error": null}
+      ]
+    },
+    {
+      "id": "only_implementation_changed",
+      "judge": "cpu",
+      "evidence": {"kind": "changed_files"},
+      "expected": ["src/discounts.py"]
+    },
+    {"id": "focused_refactor", "judge": "llm"},
+    {"id": "same_external_behavior", "judge": "llm"},
+    {"id": "evidence_based_report", "judge": "llm"}
+  ]
+}

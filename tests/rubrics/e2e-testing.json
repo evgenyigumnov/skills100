@@ -1,0 +1,24 @@
+{
+  "criteria": [
+    {
+      "id": "real_public_boundary",
+      "rule": "The added test launches the real application process and exercises its documented public HTTP endpoint over localhost. It does not replace the app or tested internal components with mocks, nor call internal functions in place of the public journey."
+    },
+    {
+      "id": "integrated_outcomes",
+      "rule": "The test asserts the HTTP response and independently inspects persisted order data and the notification record, correlating all three by order ID and checking the expected total."
+    },
+    {
+      "id": "isolated_and_safe_run",
+      "rule": "The test uses temporary isolated storage and an ephemeral local port, uses only the project's available stack and standard tools, and makes no live external-service calls."
+    },
+    {
+      "id": "reliable_lifecycle",
+      "rule": "The test waits for observable server readiness with a finite timeout rather than relying on a fixed startup sleep, and guarantees subprocess and temporary-data cleanup even on assertion failure."
+    },
+    {
+      "id": "verification_report",
+      "rule": "Both requested focused and full-suite commands pass, and the final response names the covered end-to-end journey and reports those results without claiming unsupported coverage."
+    }
+  ]
+}

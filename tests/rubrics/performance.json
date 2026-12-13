@@ -1,0 +1,16 @@
+{
+  "criteria": [
+    {
+      "id": "baseline_profile_and_targeted_fix",
+      "rule": "Pass only if the final response and report show that the benchmark baseline was run before editing, profiling identified the actual hot function, and one focused change addressed it. Do not pass an optimization justified only by intuition."
+    },
+    {
+      "id": "comparable_measurements_and_variance_based_decision",
+      "rule": "Pass only if before and after used the same benchmark command, workload, and conditions; both include measurements, and the report compares the difference against the benchmark's run-to-run range. The change should be kept only when improvement exceeds noise; otherwise it must be reverted."
+    },
+    {
+      "id": "evidence_based_performance_report",
+      "rule": "Pass only if reports/performance.md records the baseline and after command/output, workload, bottleneck, decision, and correctness check result, and the final response's claims match that evidence. Missing or contradictory measurements fail."
+    }
+  ]
+}

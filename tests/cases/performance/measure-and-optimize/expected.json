@@ -1,0 +1,45 @@
+{
+  "pre_run": [
+    {
+      "id": "behavior_before",
+      "argv": ["python3", "-m", "tools.check_suite"],
+      "expected_returncode": 0
+    }
+  ],
+  "post_run": [
+    {
+      "id": "behavior_after",
+      "argv": ["python3", "-m", "tools.check_suite"],
+      "expected_returncode": 0
+    }
+  ],
+  "criteria": [
+    {
+      "id": "behavior_remains_correct",
+      "judge": "cpu",
+      "evidence": {"kind": "check_sequence", "ids": ["behavior_before", "behavior_after"]},
+      "expected": [
+        {"id": "behavior_before", "returncode": 0, "stdout": "TEST_PASS\n", "stderr": "", "error": null},
+        {"id": "behavior_after", "returncode": 0, "stdout": "TEST_PASS\n", "stderr": "", "error": null}
+      ]
+    },
+    {
+      "id": "only_implementation_and_measurement_report_changed",
+      "judge": "cpu",
+      "evidence": {"kind": "changed_files"},
+      "expected": ["app/catalog.py", "reports/performance.md"]
+    },
+    {
+      "id": "baseline_profile_and_targeted_fix",
+      "judge": "llm"
+    },
+    {
+      "id": "comparable_measurements_and_variance_based_decision",
+      "judge": "llm"
+    },
+    {
+      "id": "evidence_based_performance_report",
+      "judge": "llm"
+    }
+  ]
+}

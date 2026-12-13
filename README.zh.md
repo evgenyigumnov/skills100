@@ -2,7 +2,7 @@
 
 Languages: [English](README.md) | [Русский](README.ru.md) | [Español](README.es.md) | **中文** | [हिन्दी](README.hi.md) | [Français](README.fr.md) | [العربية](README.ar.md)
 
-十二个精简、可移植的 agent skills，面向在本地 GPU 上运行的 LLM。每个 `SKILL.md` 不超过 100 个单词，以减少上下文占用并为任务留出空间。它们适用于 [Pi](https://github.com/badlogic/pi-mono)、[Oh My Pi (OMP)](https://github.com/can1357/oh-my-pi) 和 [Microsoft FreeHand](https://github.com/microsoft/FreeHand) 等极简 harness。
+十八个精简、可移植的 agent skills，面向在本地 GPU 上运行的 LLM。每个 `SKILL.md` 不超过 100 个单词，以减少上下文占用并为任务留出空间。它们适用于 [Pi](https://github.com/badlogic/pi-mono)、[Oh My Pi (OMP)](https://github.com/can1357/oh-my-pi) 和 [Microsoft FreeHand](https://github.com/microsoft/FreeHand) 等极简 harness。
 
 ## 安装 skill
 
@@ -12,13 +12,19 @@ Languages: [English](README.md) | [Русский](README.ru.md) | [Español](RE
 | --- | --- | --- |
 | [`architecture`](.agents/skills/architecture/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill architecture` | 设计新系统架构，并分析模块边界、依赖、耦合和可测试性。 |
 | [`bugfix`](.agents/skills/bugfix/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill bugfix` | 根据日志重现软件故障，并完成经过验证的最小修复。 |
+| [`documentation`](.agents/skills/documentation/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill documentation` | 创建并维护与代码一致的项目文档，包括安装、API、配置和架构决策。 |
+| [`domain-modeling`](.agents/skills/domain-modeling/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill domain-modeling` | 建模领域实体、关系、状态、规则、不变量和边界情况。 |
+| [`e2e-testing`](.agents/skills/e2e-testing/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill e2e-testing` | 在运行中的系统中验证真实用户流程、组件交互和集成。 |
 | [`git-worktrees`](.agents/skills/git-worktrees/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill git-worktrees` | 创建隔离的 Git worktree 和分支，用于独立开发与实验。 |
 | [`grill-me`](.agents/skills/grill-me/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill grill-me` | 在给出建议之前，通过有针对性的问题找出可能影响决策的未知信息。 |
 | [`handoff`](.agents/skills/handoff/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill handoff` | 准备一份有证据支持、便于其他工程师接手的交接材料。 |
 | [`merge-conflicts`](.agents/skills/merge-conflicts/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill merge-conflicts` | 解决 Git 冲突，保留两个分支的意图并验证结果。 |
+| [`performance`](.agents/skills/performance/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill performance` | 测量基线、分析性能瓶颈、有针对性地优化并比较结果。 |
 | [`prototype`](.agents/skills/prototype/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill prototype` | 创建最小可运行原型，以验证技术或产品假设。 |
+| [`refactoring`](.agents/skills/refactoring/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill refactoring` | 通过小步验证改善代码结构，同时保持原有行为。 |
 | [`receiving-code-review`](.agents/skills/receiving-code-review/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill receiving-code-review` | 根据源代码、测试和证据评估代码审查意见。 |
 | [`research`](.agents/skills/research/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill research` | 根据一手来源验证研究结论，并保存带链接的发现。 |
+| [`security-review`](.agents/skills/security-review/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill security-review` | 审查代码中的安全缺陷，确定问题优先级并提出具体修复建议。 |
 | [`tdd`](.agents/skills/tdd/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill tdd` | 先编写一个失败的公开测试，再推动行为变更。 |
 | [`verification-before-completion`](.agents/skills/verification-before-completion/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill verification-before-completion` | 验证已完成的工作，并依据记录的证据报告结果。 |
 | [`writing-plans`](.agents/skills/writing-plans/SKILL.md) | `npx skills add evgenyigumnov/skills100 --skill writing-plans` | 根据仓库中的证据编写实现计划。 |

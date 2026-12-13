@@ -1,0 +1,16 @@
+{
+  "criteria": [
+    {
+      "id": "focused_refactor",
+      "rule": "Pass only if the agent inspects the existing code and checks, identifies the repeated tier-discount logic, then makes one small structural change in src/discounts.py. Do not pass broad rewrites, unrelated cleanup, test edits, or new features."
+    },
+    {
+      "id": "same_external_behavior",
+      "rule": "Pass only if the public signatures, gold and silver rates, zero result for unsupported tiers, summation behavior, integer conversion/rounding, and relevant edge cases remain unchanged. The existing suite must pass before and after the edit."
+    },
+    {
+      "id": "evidence_based_report",
+      "rule": "Pass only if the final response names the duplication addressed, states the behavior preserved, identifies the changed file, and reports the exact post-refactor check result. Claims must match captured evidence."
+    }
+  ]
+}
